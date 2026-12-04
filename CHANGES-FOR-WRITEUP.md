@@ -20,7 +20,7 @@ Replacement: "On the 114 accounts with a full 12 months of observation the same 
 
 If your text says the blend "pulls the headline down relative to a strict 12 month figure", replace that clause with "flatters the headline relative to a strict 12 month figure". The direction reversed when the strict read was computed: 105.5 blended against 101.7 strict.
 
-The page now carries both figures in the KPI card note and the method paragraph, so a reader can check them without the write-up repeating them.
+The page now carries both figures in the KPI card note and the method disclosure, so a reader can check them without the write-up repeating them.
 
 ## 3. The repository is public, so the link goes back in
 
@@ -55,6 +55,14 @@ An earlier draft of the case study carried four specifics that are not in the pa
 - **Three guardrails with targets.** The word guardrail does not appear in the page source or the tests. The recommendation makes three moves, not three guardrails, and it states no targets.
 - **"seats, logins or licenses".** The recommendation says "instead of seats or logins". The dataset has no licence count.
 - **"the tier that looked smallest held every churner".** Growth is the middle tier by account count (60 of 180) and by revenue share (34.8 percent), and it held 13 of the 29 churners; Starter held 15. The Growth fact that holds is narrower: all 13 of its churners sat at two or fewer integrations. State that instead.
+
+## 7. Three page interactions the write-up may not mention
+
+The page gained three controls after the earlier draft, none of which changes a figure:
+
+- The method note now sits behind a disclosure labelled "How these numbers are calculated", under the KPI cards. A write-up that says the calculation is spelled out under the cards is still correct; a write-up that quotes the paragraph can say it is one click away.
+- The filters write to the URL, so a view can be linked: `/?tier=Growth&band=0-2` is a Growth account view on the 0-2 integration band. The URL updates without adding history entries, and unknown values fall back to all.
+- The accounts table has a "Download CSV" button that exports the current view, in the order on screen, with raw values rather than the formatted ones. The filename names the active filters.
 
 ## Search list
 

@@ -6,7 +6,7 @@ Live page: [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). Sourc
 
 The question: where does net revenue retention leak when the headline number looks healthy? The page splits retention by integration depth, plan tier and signup cohort, then names the segment driving the leak. A rules-based "read" summarises the current view. No model is called.
 
-The page is static. It has no backend, no authentication, no external API and no chart library. Every figure is computed in the browser from `src/data/accounts.json`.
+The page is static. It has no backend, no authentication, no external API and no chart library. Every figure is computed in the browser from `src/data/accounts.json`. Filter state lives in the URL, and the CSV export is built and downloaded in the browser.
 
 ## Synthetic data
 
@@ -20,13 +20,13 @@ Company names, seat counts, revenue and churn events come from a fixed seed. The
 | --- | --- |
 | `index.html` | Page shell and pre-render title fallback |
 | `src/main.tsx` | React entry point |
-| `src/App.tsx` | Page composition, filters and computed title |
+| `src/App.tsx` | Page composition, filter state and computed title |
 | `src/components/` | KPI strip, filters, tier chart, band chart, cohort chart, read, recommendation, table, footer |
-| `src/lib/` | Types, metrics, read logic and formatting |
+| `src/lib/` | Types, metrics, URL state, CSV export, read logic and formatting |
 | `src/data/accounts.json` | The generated accounts used by the page |
 | `scripts/generate-data.ts` | Seeded generator for `accounts.json` |
 | `scripts/seed-sweep.ts` | Seed robustness check; writes only to the OS temp directory |
-| `tests/` | Node test suite for the data invariants and the read logic |
+| `tests/` | Node test suite for the data invariants, the read logic and the CSV export |
 | `.github/workflows/ci.yml` | Tests and build on every push |
 | `sites.manifest.json`, `worker/` | Static deploy manifest and asset worker from the earlier host; the live site is built from `dist/` and deployed on Vercel |
 
@@ -75,13 +75,21 @@ npm run dev
 
 Open http://127.0.0.1:5173. For a production build, run `npm run build`.
 
+## Filters, links and export
+
+The four filters (tier, industry, cohort and integration band) write to the query string, one parameter each, omitted when set to all. `/?tier=Growth&band=0-2` opens that view directly, survives a reload and can be sent to someone else. Every value is validated against the known lists, so a hand-edited or stale URL falls back to all rather than rendering a broken view. Changes replace the current history entry instead of adding one, so cycling the dropdowns does not fill the back button.
+
+The method note sits behind a native disclosure under the KPI cards, labelled "How these numbers are calculated". It holds the same paragraph as before, including the strict 12 month comparison, and opens without JavaScript.
+
+"Download CSV" in the accounts panel exports the current view, not the 24 rows the mobile layout renders: the same rows, in the order shown, with raw values such as integer MRR, tenure in months and an empty churn date for active accounts. The file is `nrr-accounts.csv`, or `nrr-accounts-<filters>.csv` when filters are active, carries a UTF-8 BOM for Excel, and is generated in the browser with no server call.
+
 ## Run the tests
 
 ```
 npm test
 ```
 
-The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source and the read logic. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
+The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source, the read logic and the CSV export. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
 
 - the cohort window is 365 days and one constant feeds the calculation, the caption and the observation rule
 - 180 accounts and 180 unique ids
@@ -95,6 +103,7 @@ The suite uses Node's built-in test runner with the `tsx` loader already in devD
 - a populated panel for the three fully observed cohorts, n/a for the other two, and a churn date after every start date
 - every figure quoted in the portfolio write-up, including the strict 12 month read
 - the read quotes the computed figures, states the small-sample case, and keeps the two frozen paragraphs
+- the CSV header order, quoting, empty churn date, row count and raw MRR
 
 ## Seed robustness
 
@@ -116,7 +125,7 @@ The source is public at [github.com/jondiep/synthetic-nrr-review](https://github
 
 The live page is the static `dist/` build deployed on Vercel at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). The canonical link and `og:url` in `index.html` name that domain, and the repo's website field points at it. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
 
-Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one.
+Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one. The method note prints as its summary line; open the disclosure first if the paragraph should appear on paper.
 
 ## Decisions and tradeoffs
 
@@ -128,6 +137,8 @@ Printing to PDF hides the filters and sort controls, repeats the table header on
 
 **The tier split and churn counts are fixed on purpose.** 24 Enterprise, 60 Growth and 96 Starter accounts, and 29 churned accounts, keep the segment comparisons readable at this sample size. The churn rules put most churn in Growth accounts with two or fewer integrations and four or more tickets, which is the story the page is built to show.
 
-**The blended NRR mixes window lengths.** Each account is measured over its own window, capped at 12 months. Accounts that started in 2025-Q4 or 2026-Q1 contribute less than a year of observation, which lifts the headline. The blend reads 105.5 percent, while the 114 accounts with a full 12 months read 101.7 percent and Growth on that same basis reads 90.6 percent. The mixed windows flatten the headline and understate the leak, and the page says so in the method note.
+**The blended NRR mixes window lengths.** Each account is measured over its own window, capped at 12 months. Accounts that started in 2025-Q4 or 2026-Q1 contribute less than a year of observation, which lifts the headline. The blend reads 105.5 percent, while the 114 accounts with a full 12 months read 101.7 percent and Growth on that same basis reads 90.6 percent. The mixed windows flatten the headline and understate the leak, and the page says so in the method disclosure.
+
+**Filter state is shareable, so the URL is the interface.** The four filters round-trip through the query string with `replaceState`, which keeps a filtered view linkable without turning every dropdown change into a back button entry. Unknown values fall back to all, so an old link cannot break the page. The CSV export carries raw integers rather than the formatted strings on screen, so the file can be pivoted rather than just read.
 
 **The merged feature branches stay in the local clone.** `fix/generator-targets`, `test/data-invariants` and `docs/readme` are kept as the record of the review sequence rather than deleted after merge. They are local; origin carries `master` only.
