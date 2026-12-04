@@ -8,6 +8,8 @@ import {
 } from '../lib/metrics';
 import { count, money, pct } from '../lib/format';
 import { TIERS, type Account } from '../lib/types';
+import { csvFilename, toCsv } from '../lib/csv';
+import type { FilterState } from './Filters';
 
 type SortKey =
   | 'company'
@@ -71,9 +73,10 @@ function compareOpening(a: Account, b: Account): number {
 
 type Props = {
   accounts: Account[];
+  filters: FilterState;
 };
 
-export function AccountTable({ accounts }: Props) {
+export function AccountTable({ accounts, filters }: Props) {
   const [sort, setSort] = useState<Sort>({ key: 'at-risk' });
 
   const rows = useMemo(() => {
@@ -109,6 +112,18 @@ export function AccountTable({ accounts }: Props) {
     setSort(value === 'at-risk' ? { key: 'at-risk' } : pickSort(value as SortKey));
   };
 
+  const downloadCsv = () => {
+    const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = csvFilename(filters);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  };
+
   return (
     <section className="panel table-panel" aria-labelledby="table-heading">
       <div className="panel-head">
@@ -124,6 +139,16 @@ export function AccountTable({ accounts }: Props) {
             30 Sep 2026.
           </p>
         </div>
+        <button
+          type="button"
+          className="reset-button"
+          onClick={downloadCsv}
+          disabled={rows.length === 0}
+          title={rows.length === 0 ? 'No accounts match this view.' : undefined}
+        >
+          Download CSV
+          <span className="visually-hidden"> of the {count(rows.length)} accounts in this view</span>
+        </button>
       </div>
 
       <div className="mobile-sort">

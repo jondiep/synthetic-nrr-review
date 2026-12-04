@@ -603,6 +603,7 @@ select {
 }
 
 .table-panel .panel-head .reset-button {
+  margin-left: auto;
   white-space: nowrap;
 }
 

@@ -104,7 +104,7 @@ export default function App() {
 
         <ReadOut accounts={filtered} summary={current} />
         <Recommendation />
-        <AccountTable accounts={filtered} />
+        <AccountTable accounts={filtered} filters={filters} />
       </main>
 
       <Footer />
