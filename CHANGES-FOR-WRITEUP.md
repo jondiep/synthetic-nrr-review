@@ -52,7 +52,7 @@ These are asserted by `tests/data-invariants.test.mjs` against the committed see
 An earlier draft of the case study carried four specifics that are not in the page, the tests or the repository:
 
 - **A queue at day 14.** The recommendation names a milestone with an owner and a primary onboarding metric. It states no timeline, no queue and no triggered step. Do not reintroduce one without adding it to the page first.
-- **Three guardrails with targets.** The word guardrail does not appear anywhere in the repository. The recommendation makes three moves, not three guardrails, and it states no targets.
+- **Three guardrails with targets.** The word guardrail does not appear in the page source or the tests. The recommendation makes three moves, not three guardrails, and it states no targets.
 - **"seats, logins or licenses".** The recommendation says "instead of seats or logins". The dataset has no licence count.
 - **"the tier that looked smallest held every churner".** Growth is the middle tier by account count (60 of 180) and by revenue share (34.8 percent), and it held 13 of the 29 churners; Starter held 15. The Growth fact that holds is narrower: all 13 of its churners sat at two or fewer integrations. State that instead.
 

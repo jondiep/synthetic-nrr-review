@@ -16,8 +16,17 @@ export function CohortChart({ accounts }: Props) {
   const stats = churnByCohort(accounts);
   const maxRate = Math.max(...stats.map((stat) => stat.rate ?? 0), 8);
   const step = WIDTH / stats.length;
+  // The chart's own count is the observed subset, which is zero for a cohort
+  // still short of twelve months. Label each bar with the cohort's size so an
+  // unobserved cohort reads as new, not empty.
+  const totals = new Map(
+    stats.map((stat) => [stat.key, accounts.filter((account) => account.cohort === stat.key).length]),
+  );
   const summary = stats
-    .map((stat) => `${stat.key}: ${pct(stat.rate)} churn across ${stat.accounts} accounts`)
+    .map(
+      (stat) =>
+        `${stat.key}: ${stat.rate === null ? 'n/a' : `${pct(stat.rate)} churn`} across ${totals.get(stat.key)} accounts`,
+    )
     .join('. ');
 
   return (
@@ -73,7 +82,7 @@ export function CohortChart({ accounts }: Props) {
                   {stat.key}
                 </text>
                 <text x={center} y={BASELINE + 42} textAnchor="middle" className="chart-sub">
-                  {stat.accounts} accounts
+                  {totals.get(stat.key)} accounts
                 </text>
               </g>
             );
