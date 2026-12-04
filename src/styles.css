@@ -987,6 +987,9 @@ td.numeric {
 /* Footer links */
 
 .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   margin-top: 16px;
   font-size: 13px;
 }
