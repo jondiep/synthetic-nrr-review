@@ -22,15 +22,13 @@ If your text says the blend "pulls the headline down relative to a strict 12 mon
 
 The page now carries both figures in the KPI card note and the method paragraph, so a reader can check them without the write-up repeating them.
 
-## 3. The repository link must come out
+## 3. The repository is public, so the link goes back in
 
-Current sentence: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review)."
+Current sentence, if your write-up carries the private-repo wording: "Every figure below comes from that dataset and is reproducible from the seeded generator. The repository is private, so there is no public link."
 
-Replacement: "Every figure below comes from that dataset and is reproducible from the seeded generator. The repository is private, so there is no public link."
+Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review)."
 
-Verified 2026-12-04: `https://github.com/jondiep/synthetic-nrr-review` returns 404 to an unauthenticated request while `https://github.com/jondiep` returns 200, so the repository is private. Do not publish that URL unless the repository becomes public. If it does, restore the sentence with the link and add it to the page footer at the same time.
-
-The page footer now carries an email link to the author instead. The write-up can say "source available on request" if it needs to promise the code without linking it.
+Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request. The page footer now links the source next to an email link to the author.
 
 ## 4. Layout, if the write-up describes the order of the page
 
@@ -57,6 +55,6 @@ Search the write-up for these strings and fix only the ones that appear:
 - `0.0`, `0.0 to 8.8`, `8.8`
 - `116 accounts`, `101.1`, `89.2`
 - `pulls the headline down`
-- `github.com/jondiep/synthetic-nrr-review`
+- `github.com/jondiep/synthetic-nrr-review` (confirm the link is present and points to the public repo)
 
 Anything not on this list is unchanged by the page corrections.

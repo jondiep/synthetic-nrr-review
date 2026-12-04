@@ -1,6 +1,7 @@
 import { DISCLOSURE } from './Header';
 
 const CONTACT_EMAIL = 'redacted@example.com';
+const REPO_URL = 'https://github.com/jondiep/synthetic-nrr-review';
 
 export function Footer() {
   return (
@@ -12,6 +13,9 @@ export function Footer() {
           Static build, no backend, no tracking.
         </p>
         <p className="footer-links">
+          <a href={REPO_URL} rel="noopener noreferrer" target="_blank">
+            Source on GitHub
+          </a>
           <a href={`mailto:${CONTACT_EMAIL}`} rel="noopener noreferrer" target="_blank">
             Email the author
           </a>
