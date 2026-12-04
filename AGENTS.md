@@ -4,7 +4,7 @@ Project-specific rules only. General conventions do not belong here.
 
 ## Look
 
-- Palette only: navy `#0B1A2A`, brass `#E8B04A`, muted `#6B7C8E`, paper `#F7F8FA`. No other colours.
+- Palette, as defined in `src/styles.css`: navy `#0B1A2A`, brass `#E8B04A`, muted `#6B7C8E`, paper `#F7F8FA`, and white `#FFFFFF` for text on navy, card surfaces and the print background. One derived tone sits alongside them: brass-strong `#D79A2F`, used only on hover for `.chart-bar`, `.band-fill` and `.tier-bar`. Hairlines and borders are navy at 14% and 7% (`--line`, `--line-soft`), and the print badges outline navy at 45%. No colours or tokens beyond these.
 - One sans family at weights 400 and 600. Max content width 1100px. No gradients, no stock art.
 - No em dashes. Never use "passionate", "results-driven", "leveraged" or "seamless".
 
