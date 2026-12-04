@@ -129,6 +129,34 @@ test('every account has positive seats and MRR', () => {
   }
 });
 
+test('some churners leave inside the 90 day window, so the cohort panel is not all zero', () => {
+  const asOf = '2026-09-30';
+  const dayCount = (from, to) =>
+    (new Date(`${to}T00:00:00Z`) - new Date(`${from}T00:00:00Z`)) / 86_400_000;
+
+  const observed = accounts.filter((account) => dayCount(account.start_date, asOf) >= windowDays);
+  const early = observed.filter(
+    (account) =>
+      account.churned &&
+      account.churn_date !== null &&
+      dayCount(account.start_date, account.churn_date) <= windowDays,
+  );
+
+  assert.ok(early.length > 0, 'at least one account should churn inside the cohort window');
+  const cohortsWithEarlyChurn = new Set(early.map((account) => account.cohort));
+  assert.ok(
+    cohortsWithEarlyChurn.size >= 3,
+    `cohorts with churn inside the window: ${[...cohortsWithEarlyChurn].join(', ')}`,
+  );
+
+  for (const account of accounts.filter((row) => row.churned)) {
+    assert.ok(
+      dayCount(account.start_date, account.churn_date) > 0,
+      `${account.id} churns before its start date`,
+    );
+  }
+});
+
 test('the 0-2 integration band carries about 23 percent churn across about 111 accounts', () => {
   const band = accounts.filter((account) => account.integrations <= 2);
   const churned = band.filter((account) => account.churned).length;

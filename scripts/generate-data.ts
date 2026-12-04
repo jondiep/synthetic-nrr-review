@@ -10,6 +10,9 @@
  * - Growth churn sits in accounts with fewer than three integrations and four or
  *   more tickets, which is the largest driver in the view.
  * - Starter churn sits almost entirely above 21 days to first value.
+ * - About a third of churners leave inside the first 90 days, keyed to the id, so
+ *   the cohort panel has something to measure without touching the random stream
+ *   that sets expansion.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -33,9 +36,11 @@ import {
   type Tier,
 } from '../src/lib/types';
 
-const SEED = 20260303;
+const SEED = Number(process.env.SEED ?? 20260303);
 const here = dirname(fileURLToPath(import.meta.url));
-const outFile = resolve(here, '../src/data/accounts.json');
+const outFile = process.env.OUT_FILE
+  ? resolve(process.env.OUT_FILE)
+  : resolve(here, '../src/data/accounts.json');
 
 function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
@@ -290,7 +295,11 @@ for (const account of accounts) {
 
   if (churnedIds.has(account.id)) {
     const earliest = account.tier === 'Starter' ? 2 : 4;
-    const churnMonths = Math.min(rint(earliest, Math.max(earliest, maxTenure)), maxTenure);
+    // Draw first, every time, so adding the early-churn rule does not shift the
+    // random stream and change expansion, NRR or any other figure.
+    const drawn = Math.min(rint(earliest, Math.max(earliest, maxTenure)), maxTenure);
+    const early = account.tier !== 'Enterprise' && Number(account.id.slice(4)) % 3 === 0;
+    const churnMonths = early ? Math.min(2, maxTenure) : drawn;
     account.churned = true;
     account.churn_date = addMonths(account.start_date, churnMonths);
     account.expansion_mrr = 0;
