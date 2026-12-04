@@ -28,7 +28,7 @@ Current sentence, if your write-up carries the private-repo wording: "Every figu
 
 Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review)."
 
-Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request. The page footer now links the source next to an email link to the author.
+Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request. The page footer now links the source next to the author's LinkedIn profile.
 
 ## 4. Layout, if the write-up describes the order of the page
 
