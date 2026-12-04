@@ -1,5 +1,5 @@
 import type { Summary } from '../lib/metrics';
-import { RECOMMENDATION, buildRead } from '../lib/read';
+import { buildRead } from '../lib/read';
 import { churnByBand, churnByCohort, byTier } from '../lib/metrics';
 import type { Account } from '../lib/types';
 
@@ -21,13 +21,6 @@ export function ReadOut({ accounts, summary }: Props) {
       </div>
 
       <p className="read-text">{read.sentences.join(' ')}</p>
-
-      <div className="recommendation">
-        <h3>Recommendation</h3>
-        {RECOMMENDATION.map((paragraph) => (
-          <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-        ))}
-      </div>
     </section>
   );
 }

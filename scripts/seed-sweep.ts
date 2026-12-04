@@ -14,6 +14,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COHORT_WINDOW_DAYS } from '../src/lib/metrics';
 
 type Row = {
   id: string;
@@ -73,7 +74,9 @@ const results = seeds.map((seed) => {
   const bandChurn = (band.filter((row) => row.churned).length / band.length) * 100;
   const earlyChurners = rows.filter(
     (row) =>
-      row.churned && row.churn_date !== null && days(row.start_date, row.churn_date) <= 90,
+      row.churned &&
+      row.churn_date !== null &&
+      days(row.start_date, row.churn_date) <= COHORT_WINDOW_DAYS,
   ).length;
 
   return {
@@ -127,5 +130,7 @@ console.log(
   )}/${results.length} (range ${range(results.map((row) => row.share.Enterprise))}%)`,
 );
 console.log(
-  `At least one churner inside 90 days: ${count((row) => row.earlyChurners > 0)}/${results.length}`,
+  `At least one churner inside the 12 month window: ${count((row) => row.earlyChurners > 0)}/${
+    results.length
+  }`,
 );

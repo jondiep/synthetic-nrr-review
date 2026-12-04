@@ -551,9 +551,14 @@ select {
 
 .table-scroll {
   margin-top: 16px;
-  max-height: 442px;
-  overflow: auto;
   border-top: 1px solid var(--line-soft);
+}
+
+@media screen {
+  .table-scroll {
+    max-height: 442px;
+    overflow: auto;
+  }
 }
 
 table {
@@ -976,5 +981,211 @@ td.numeric {
 
   .recommendation {
     padding: 16px 18px;
+  }
+}
+
+/* Footer links */
+
+.footer-links {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.footer-links a {
+  color: var(--brass);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--brass);
+}
+
+/* Print */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .filter-panel,
+  .mobile-sort,
+  .reset-button,
+  .sort-arrow,
+  .mobile-limit {
+    display: none !important;
+  }
+
+  .site-header,
+  .site-footer {
+    background: #fff;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .site-header {
+    padding: 0 0 16px;
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .site-footer {
+    border-top: 1px solid rgba(11, 26, 42, 0.35);
+    padding: 16px 0 0;
+  }
+
+  .lede,
+  .disclosure,
+  .footer-note,
+  .kpi-note,
+  .kpi-all,
+  .panel-note,
+  .band-count,
+  .method,
+  .band-note {
+    color: rgba(11, 26, 42, 0.78);
+  }
+
+  .site-header h1 {
+    font-size: 30px;
+  }
+
+  .kpi-section,
+  .read-panel,
+  .chart-panel,
+  .tier-panel,
+  .recommendation,
+  .panel,
+  .kpi-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kpi-section {
+    order: 1;
+  }
+
+  .read-panel {
+    order: 2;
+  }
+
+  .tier-panel,
+  .chart-grid {
+    order: 3;
+  }
+
+  .table-panel {
+    order: 4;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .kpi-card {
+    padding: 12px 14px 10px;
+  }
+
+  .kpi-value {
+    font-size: 26px;
+  }
+
+  .method {
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+
+  .read-text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .recommendation p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  thead th {
+    position: static !important;
+    z-index: auto;
+  }
+
+  /* The repeated header row does not paint flex children, so flatten the sort
+     buttons to their text for print. */
+  thead .sort-button {
+    display: contents !important;
+  }
+
+  tbody td {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  tbody tr {
+    height: auto;
+  }
+
+  .status,
+  .status.is-risk,
+  .tier-lowest {
+    color: var(--navy);
+    background: #fff;
+    border: 1px solid rgba(11, 26, 42, 0.45);
+  }
+
+  .site-footer .footer-links a {
+    color: var(--navy);
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  tbody tr:nth-child(n + 25) {
+    display: table-row;
+  }
+
+  .panel,
+  .kpi-card {
+    border: 1px solid rgba(11, 26, 42, 0.25);
+    box-shadow: none;
+  }
+
+  a {
+    color: var(--navy);
   }
 }

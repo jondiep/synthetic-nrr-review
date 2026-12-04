@@ -1,4 +1,5 @@
 import type { ChurnStat, GroupStat, Summary } from './metrics';
+import { COHORT_WINDOW_DAYS } from './metrics';
 import type { Band, Cohort, Tier } from './types';
 import { money, pct } from './format';
 
@@ -14,10 +15,32 @@ export type Read = {
   sampleTooSmall: boolean;
 };
 
-function highestRate<T extends string>(stats: ChurnStat<T>[]): ChurnStat<T> {
+function listWords(values: string[]): string {
+  if (values.length === 0) return '';
+  if (values.length === 1) return values[0];
+  if (values.length === 2) return `${values[0]} and ${values[1]}`;
+  return `${values.slice(0, -1).join(', ')} and ${values[values.length - 1]}`;
+}
+
+/**
+ * The highest churn rate and every key that shares it. Returns no keys when
+ * nothing churned, so an all-zero or tied field is reported as such instead of
+ * naming whichever segment happens to sit first in the array.
+ */
+export function topChurn<T extends string>(
+  stats: ChurnStat<T>[],
+): { keys: T[]; rate: number | null } {
   const withAccounts = stats.filter((stat) => stat.accounts > 0);
   const pool = withAccounts.length > 0 ? withAccounts : stats;
-  return pool.reduce((best, stat) => ((stat.rate ?? 0) > (best.rate ?? 0) ? stat : best));
+  if (pool.length === 0) return { keys: [], rate: null };
+
+  const max = Math.max(...pool.map((stat) => stat.rate ?? 0));
+  if (!(max > 0)) return { keys: [], rate: 0 };
+
+  return {
+    keys: pool.filter((stat) => (stat.rate ?? 0) === max).map((stat) => stat.key),
+    rate: max,
+  };
 }
 
 function lowestNrr<T extends string>(stats: GroupStat<T>[]): GroupStat<T> {
@@ -41,21 +64,43 @@ export function buildRead(
     };
   }
 
-  const band = highestRate(bands);
+  const bandTop = topChurn(bands);
+  const cohortTop = topChurn(cohorts);
   const tier = lowestNrr(tiers);
-  const cohort = highestRate(cohorts);
   const tiersInView = tiers.filter((stat) => stat.accounts > 0);
   const tierPhrase =
     tiersInView.length === 1
       ? `${tier.key} is the only tier in view at ${pct(tier.nrr)} NRR`
       : `${tier.key} holds the lowest NRR at ${pct(tier.nrr)}`;
 
+  let bandSentence: string;
+  if (bandTop.keys.length === 0) {
+    bandSentence =
+      'No account in this view has churned, so integration depth cannot separate the bands yet.';
+  } else {
+    const accounts = bandTop.keys.reduce(
+      (total, key) => total + (bands.find((band) => band.key === key)?.accounts ?? 0),
+      0,
+    );
+    bandSentence =
+      bandTop.keys.length === 1
+        ? `The biggest driver is integration depth: the ${bandTop.keys[0]} band churns at ${pct(bandTop.rate)} across ${accounts} accounts.`
+        : `The biggest driver is integration depth: the ${listWords(bandTop.keys)} bands share the worst rate at ${pct(bandTop.rate)} across ${accounts} accounts.`;
+  }
+
+  const cohortClause =
+    cohortTop.keys.length === 0
+      ? `no cohort in view has churned inside ${COHORT_WINDOW_DAYS} days`
+      : cohortTop.keys.length === 1
+        ? `the ${cohortTop.keys[0]} cohort churns worst at ${pct(cohortTop.rate)}`
+        : `the ${listWords(cohortTop.keys)} cohorts share the worst rate at ${pct(cohortTop.rate)}`;
+
   return {
     sampleTooSmall: false,
     sentences: [
       `This view covers ${summary.count} accounts and ${money(summary.startMrr)} of starting MRR at ${pct(summary.nrr)} NRR, with ${pct(summary.logoChurn)} gross logo churn.`,
-      `The biggest driver is integration depth: the ${band.key} band churns at ${pct(band.rate)} across ${band.accounts} accounts.`,
-      `${tierPhrase}, and the ${cohort.key} cohort churns worst at ${pct(cohort.rate)}.`,
+      bandSentence,
+      `${tierPhrase}, and ${cohortClause}.`,
     ],
   };
 }

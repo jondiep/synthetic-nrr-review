@@ -101,7 +101,10 @@ export type GroupStat<T extends string> = {
   startMrr: number;
 };
 
-export const COHORT_WINDOW_DAYS = 90;
+export const COHORT_WINDOW_DAYS = 365;
+
+/** An account observed for at least this long has a full 12 month window. */
+export const FULL_YEAR_DAYS = 365;
 
 export type ChurnStat<T extends string> = {
   key: T;
@@ -114,6 +117,15 @@ function daysBetween(startIso: string, endIso: string): number {
   const start = new Date(`${startIso}T00:00:00Z`).getTime();
   const end = new Date(`${endIso}T00:00:00Z`).getTime();
   return (end - start) / (1000 * 60 * 60 * 24);
+}
+
+export function observedDays(account: Account, asOf: string = AS_OF): number {
+  return daysBetween(account.start_date, asOf);
+}
+
+/** True when the account has at least a full 12 months of observation. */
+export function hasFullYear(account: Account): boolean {
+  return observedDays(account) >= FULL_YEAR_DAYS;
 }
 
 /** Churn inside a fixed window from each account's start, excluding accounts with less exposure. */

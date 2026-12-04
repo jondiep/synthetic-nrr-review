@@ -44,13 +44,13 @@ function averagePricePerSeat(tier) {
   return rows.reduce((sum, account) => sum + account.mrr / account.seats, 0) / rows.length;
 }
 
-test('the cohort window is 90 days and one constant drives the calculation and the caption', () => {
-  assert.equal(windowDays, 90, 'COHORT_WINDOW_DAYS should be 90');
+test('the cohort window is 365 days and one constant drives the calculation and the caption', () => {
+  assert.equal(windowDays, 365, 'COHORT_WINDOW_DAYS should be 365');
 
-  const caption = `Share of each signup cohort that churned within its first ${windowDays} days. Accounts with less than ${windowDays} days of observation are excluded.`;
+  const caption = `Share of each signup cohort that churned within its first ${windowDays} days of signup. Cohorts with less than ${windowDays} days of observation show n/a.`;
   assert.equal(
     caption,
-    'Share of each signup cohort that churned within its first 90 days. Accounts with less than 90 days of observation are excluded.',
+    'Share of each signup cohort that churned within its first 365 days of signup. Cohorts with less than 365 days of observation show n/a.',
   );
 
   assert.match(metricsSource, />= COHORT_WINDOW_DAYS/);
@@ -129,24 +129,38 @@ test('every account has positive seats and MRR', () => {
   }
 });
 
-test('some churners leave inside the 90 day window, so the cohort panel is not all zero', () => {
+test('the cohort panel is populated for fully observed cohorts and n/a for the rest', () => {
   const asOf = '2026-09-30';
   const dayCount = (from, to) =>
     (new Date(`${to}T00:00:00Z`) - new Date(`${from}T00:00:00Z`)) / 86_400_000;
+  const cohorts = ['2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1'];
 
-  const observed = accounts.filter((account) => dayCount(account.start_date, asOf) >= windowDays);
-  const early = observed.filter(
-    (account) =>
-      account.churned &&
-      account.churn_date !== null &&
-      dayCount(account.start_date, account.churn_date) <= windowDays,
+  const rows = cohorts.map((cohort) => {
+    const observed = accounts.filter(
+      (account) => account.cohort === cohort && dayCount(account.start_date, asOf) >= windowDays,
+    );
+    const churned = observed.filter(
+      (account) =>
+        account.churned &&
+        account.churn_date !== null &&
+        dayCount(account.start_date, account.churn_date) <= windowDays,
+    ).length;
+
+    return {
+      cohort,
+      accounts: observed.length,
+      rate: observed.length > 0 ? (churned / observed.length) * 100 : null,
+    };
+  });
+
+  assert.deepEqual(
+    rows.map((row) => (row.rate === null ? null : row.rate.toFixed(1))),
+    ['22.5', '21.1', '16.7', null, null],
   );
-
-  assert.ok(early.length > 0, 'at least one account should churn inside the cohort window');
-  const cohortsWithEarlyChurn = new Set(early.map((account) => account.cohort));
-  assert.ok(
-    cohortsWithEarlyChurn.size >= 3,
-    `cohorts with churn inside the window: ${[...cohortsWithEarlyChurn].join(', ')}`,
+  assert.equal(
+    rows.filter((row) => row.rate !== null).length,
+    3,
+    'only cohorts with a full 12 months of observation can carry a rate',
   );
 
   for (const account of accounts.filter((row) => row.churned)) {
@@ -164,4 +178,75 @@ test('the 0-2 integration band carries about 23 percent churn across about 111 a
 
   assert.ok(band.length >= 105 && band.length <= 117, `band accounts ${band.length}`);
   assert.ok(rate >= 22 && rate <= 24, `band churn ${rate.toFixed(1)}%`);
+});
+
+test('every figure quoted in the portfolio write-up holds for the committed seed', () => {
+  const all = summarize(accounts);
+  assert.equal(all.nrr.toFixed(1), '105.5', 'blended NRR');
+
+  const asOf = '2026-09-30';
+  const dayCount = (from, to) =>
+    (new Date(`${to}T00:00:00Z`) - new Date(`${from}T00:00:00Z`)) / 86_400_000;
+  const fullYear = accounts.filter((account) => dayCount(account.start_date, asOf) >= 365);
+
+  assert.equal(fullYear.length, 114, 'accounts with a full 12 months of observation');
+  assert.equal(summarize(fullYear).nrr.toFixed(1), '101.7', 'strict 12 month NRR');
+  const strictGrowth = summarize(fullYear.filter((account) => account.tier === 'Growth'));
+  assert.equal(strictGrowth.nrr.toFixed(1), '90.6', 'strict Growth NRR');
+
+  const tierNrr = Object.fromEntries(TIERS.map((tier) => [tier, summarize(tierAccounts(tier)).nrr]));
+  assert.equal(tierNrr.Starter.toFixed(1), '94.5', 'Starter NRR');
+  assert.equal(tierNrr.Growth.toFixed(1), '93.6', 'Growth NRR');
+  assert.equal(tierNrr.Enterprise.toFixed(1), '113.6', 'Enterprise NRR');
+  assert.ok(tierNrr.Growth < tierNrr.Starter && tierNrr.Growth < tierNrr.Enterprise);
+
+  assert.deepEqual(TIERS.map((tier) => tierAccounts(tier).length), [96, 60, 24]);
+  assert.equal(accounts.filter((account) => account.churned).length, 29);
+
+  const totalStart = all.startMrr;
+  const share = (tier) => (summarize(tierAccounts(tier)).startMrr / totalStart) * 100;
+  assert.equal(share('Enterprise').toFixed(1), '59.5', 'Enterprise share of starting MRR');
+  assert.equal(share('Growth').toFixed(1), '34.8', 'Growth share of starting MRR');
+
+  const bandOf = (account) =>
+    account.integrations <= 2 ? '0-2' : account.integrations <= 5 ? '3-5' : '6+';
+  const bandRow = (key) => {
+    const rows = accounts.filter((account) => bandOf(account) === key);
+    const churned = rows.filter((account) => account.churned).length;
+    return { accounts: rows.length, churned, rate: (churned / rows.length) * 100 };
+  };
+
+  assert.deepEqual(
+    ['0-2', '3-5', '6+'].map((key) => `${bandRow(key).churned}/${bandRow(key).accounts}`),
+    ['26/111', '2/45', '1/24'],
+  );
+  assert.equal(bandRow('0-2').rate.toFixed(1), '23.4');
+  assert.equal(bandRow('3-5').rate.toFixed(1), '4.4');
+  assert.equal(bandRow('6+').rate.toFixed(1), '4.2');
+
+  const growthChurn = accounts.filter((account) => account.churned && account.tier === 'Growth');
+  assert.equal(growthChurn.length, 13);
+  assert.ok(
+    growthChurn.every((account) => account.integrations <= 2 && account.tickets_90d >= 4),
+    'every churned Growth account sits at two or fewer integrations with four or more tickets',
+  );
+
+  const starterChurn = accounts.filter((account) => account.churned && account.tier === 'Starter');
+  assert.equal(starterChurn.length, 15);
+  assert.ok(
+    starterChurn.every((account) => account.days_to_first_value > 21),
+    'every churned Starter account took more than 21 days to first value',
+  );
+
+  const atTwo = accounts.filter((account) => account.churned && account.integrations <= 2);
+  assert.equal(atTwo.length, 26);
+  assert.equal(atTwo.filter((account) => account.tier === 'Growth').length, 13);
+  assert.equal(atTwo.filter((account) => account.tier === 'Starter').length, 13);
+  assert.equal(atTwo.filter((account) => account.tier === 'Enterprise').length, 0);
+
+  const deeper = accounts
+    .filter((account) => account.churned && account.integrations > 2)
+    .map((account) => `${account.tier}:${bandOf(account)}`)
+    .sort();
+  assert.deepEqual(deeper, ['Enterprise:6+', 'Starter:3-5', 'Starter:3-5']);
 });

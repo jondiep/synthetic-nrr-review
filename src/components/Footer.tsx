@@ -1,5 +1,7 @@
 import { DISCLOSURE } from './Header';
 
+const CONTACT_EMAIL = 'redacted@example.com';
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -8,6 +10,11 @@ export function Footer() {
         <p className="footer-note">
           180 accounts from 2025-Q1 through 2026-Q1. Seeded generator in scripts/generate-data.ts.
           Static build, no backend, no tracking.
+        </p>
+        <p className="footer-links">
+          <a href={`mailto:${CONTACT_EMAIL}`} rel="noopener noreferrer" target="_blank">
+            Email the author
+          </a>
         </p>
       </div>
     </footer>

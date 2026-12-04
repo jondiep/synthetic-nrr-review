@@ -8,8 +8,9 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { KpiStrip } from './components/KpiStrip';
 import { ReadOut } from './components/ReadOut';
+import { Recommendation } from './components/Recommendation';
 import { TierChart } from './components/TierChart';
-import { bandOf, summarize } from './lib/metrics';
+import { bandOf, byTier, hasFullYear, summarize } from './lib/metrics';
 import { pct } from './lib/format';
 import type { Account } from './lib/types';
 
@@ -43,6 +44,11 @@ export default function App() {
 
   const all = useMemo(() => summarize(accounts), []);
   const current = useMemo(() => summarize(filtered), [filtered]);
+  const strict = useMemo(() => summarize(accounts.filter(hasFullYear)), []);
+  const strictGrowth = useMemo(
+    () => byTier(accounts.filter(hasFullYear)).find((tier) => tier.key === 'Growth')?.nrr ?? null,
+    [],
+  );
 
   useEffect(() => {
     document.title = `Where a ${pct(all.nrr)} NRR hides its leak`;
@@ -57,7 +63,7 @@ export default function App() {
       <Header />
 
       <main className="wrap main">
-        <KpiStrip current={current} all={all} />
+        <KpiStrip current={current} all={all} strict={strict} strictGrowth={strictGrowth} />
 
         <Filters
           filters={filters}
@@ -76,6 +82,7 @@ export default function App() {
         </div>
 
         <ReadOut accounts={filtered} summary={current} />
+        <Recommendation />
         <AccountTable accounts={filtered} />
       </main>
 
