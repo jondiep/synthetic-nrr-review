@@ -1,6 +1,6 @@
 # Changes the portfolio write-up needs
 
-The page changed in four ways that the write-up quotes directly: the cohort panel now uses a 12 month window, the strict NRR figures moved, the repository link cannot be shipped, and the recommendation block moved. Everything below is a required change, quoted from the case study as it stands, with the replacement.
+The page changed in four ways that the write-up quotes directly: the cohort panel now uses a 12 month window, the strict NRR figures moved, the repository is public and linked, and the recommendation block moved. The repository, the live page and the case study are all in place as of 2026-12-04: the page is at https://nrr-case-study.vercel.app and the case study links both it and the repo.
 
 Where the external write-up phrases a claim differently, match on the numbers and the direction of the argument, not on the exact wording. There is a search list at the end.
 
@@ -14,7 +14,7 @@ Do not describe the panel as "all cohorts at 0.0 percent" or as "0.0 to 8.8 perc
 
 ## 2. The mixed window caveat now points the other way
 
-Current sentence in the case study: "On the 116 accounts with a full 12 months of observation the same calculation gives 101.1 percent, with Growth at 89.2 and still the lowest tier, so the mixed windows flatter the headline and understate the leak."
+If an older draft says: "On the 116 accounts with a full 12 months of observation the same calculation gives 101.1 percent, with Growth at 89.2 and still the lowest tier, so the mixed windows flatter the headline and understate the leak."
 
 Replacement: "On the 114 accounts with a full 12 months of observation the same calculation gives 101.7 percent, with Growth at 90.6 and still the lowest tier, so the mixed windows flatter the headline and understate the leak."
 
@@ -26,9 +26,9 @@ The page now carries both figures in the KPI card note and the method paragraph,
 
 Current sentence, if your write-up carries the private-repo wording: "Every figure below comes from that dataset and is reproducible from the seeded generator. The repository is private, so there is no public link."
 
-Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review)."
+Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review), and the page itself is live at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app)."
 
-Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request. The page footer now links the source next to the author's LinkedIn profile.
+Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://nrr-case-study.vercel.app`. The page footer links the source next to the author's LinkedIn profile, and the case study links the repo and the live page in its intro.
 
 ## 4. Layout, if the write-up describes the order of the page
 

@@ -28,7 +28,7 @@ Company names, seat counts, revenue and churn events come from a fixed seed. The
 | `scripts/seed-sweep.ts` | Seed robustness check; writes only to the OS temp directory |
 | `tests/` | Node test suite for the data invariants and the read logic |
 | `.github/workflows/ci.yml` | Tests and build on every push |
-| `sites.manifest.json`, `worker/` | Static deploy manifest and asset worker |
+| `sites.manifest.json`, `worker/` | Static deploy manifest and asset worker from the earlier host; the live site is built from `dist/` and deployed on Vercel |
 
 ## Data model
 
@@ -113,6 +113,8 @@ Growth is the lowest tier in most seeds, not in all of them. The churn rules are
 ## Links and print
 
 The source is public at [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review). The footer links to it, next to the author's LinkedIn profile, both with `rel="noopener noreferrer"`.
+
+The live page is the static `dist/` build deployed on Vercel at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). The canonical link and `og:url` in `index.html` name that domain, and the repo's website field points at it. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
 
 Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one.
 
