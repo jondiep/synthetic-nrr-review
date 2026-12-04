@@ -2,7 +2,7 @@
 
 A one-page revenue review of 180 synthetic B2B SaaS accounts, covering signups from 2025-Q1 through 2026-Q1.
 
-Live page: [synthetic-nrr-review.vercel.app](https://synthetic-nrr-review.vercel.app). Source: [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review).
+Live page: [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). Source: [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review).
 
 The question: where does net revenue retention leak when the headline number looks healthy? The page splits retention by integration depth, plan tier and signup cohort, then names the segment driving the leak. A rules-based "read" summarises the current view. No model is called.
 
