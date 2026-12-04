@@ -58,6 +58,74 @@ select {
   padding: 0 32px;
 }
 
+/* Identity strip */
+
+.identity-bar {
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.identity-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.identity-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.identity-name:hover .identity-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.identity-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.identity-role {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.identity-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.identity-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brass);
+  text-decoration: none;
+}
+
+.identity-nav a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.identity-bar :focus-visible {
+  outline-color: var(--brass);
+}
+
 /* Header */
 
 .site-header {
@@ -313,6 +381,7 @@ select {
 }
 
 .reset-button {
+  min-height: 44px;
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 600;
@@ -576,7 +645,7 @@ select {
   margin-top: 4px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(232, 176, 74, 0.28);
+  background: var(--brass);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -958,6 +1027,23 @@ td.numeric {
     padding: 0 20px;
   }
 
+  .identity-inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 6px 0;
+  }
+
+  .identity-name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 4px 0;
+  }
+
+  .identity-nav {
+    margin-left: auto;
+  }
+
   .site-header {
     padding: 32px 0 28px;
   }
@@ -1057,6 +1143,9 @@ td.numeric {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--brass);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1090,6 +1179,7 @@ td.numeric {
     display: none !important;
   }
 
+  .identity-bar,
   .site-header,
   .site-footer {
     background: #fff;
@@ -1233,7 +1323,8 @@ td.numeric {
     border: 1px solid rgba(11, 26, 42, 0.45);
   }
 
-  .site-footer .footer-links a {
+  .site-footer .footer-links a,
+  .identity-bar .identity-nav a {
     color: var(--navy);
   }
 

@@ -73,7 +73,7 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. For a production build, run `npm run build`.
+Open http://127.0.0.1:5173/work/nrr/ (the Vite `base` is `/work/nrr/`). For a production build, run `npm run build`.
 
 ## Filters, links and export
 
@@ -125,7 +125,7 @@ Growth is the lowest tier in most seeds, not in all of them. The churn rules are
 
 The source is public at [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review). The footer links to it, next to the author's LinkedIn profile, both with `rel="noopener noreferrer"`.
 
-The live page is the static `dist/` build deployed on Vercel at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). The canonical link and `og:url` in `index.html` name that domain, and the repo's website field points at it. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
+The live page is the static `dist/` build deployed on Vercel at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). The build is also copied into the portfolio and served there at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/), which is the copy the canonical link in `index.html` names. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
 
 Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one. The method note prints as its summary line; open the disclosure first if the paragraph should appear on paper.
 

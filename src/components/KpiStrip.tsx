@@ -14,9 +14,7 @@ export function KpiStrip({ current, all, strict, strictGrowth }: Props) {
       label: 'Net revenue retention (blended)',
       value: pct(current.nrr),
       allValue: pct(all.nrr),
-      note: `Full 12 months: ${pct(strict.nrr)} across ${count(strict.count)} accounts, Growth ${pct(
-        strictGrowth,
-      )}`,
+      note: `Full 12 months: ${pct(strict.nrr)} across ${count(strict.count)} accounts`,
     },
     {
       label: 'Gross logo churn',
