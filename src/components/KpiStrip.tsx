@@ -49,10 +49,11 @@ export function KpiStrip({ current, all }: Props) {
         ))}
       </div>
       <p className="method">
-        NRR = (start MRR + expansion - churned MRR) / start MRR over each account's 12 month window,
-        measured from its start date and capped at its full life if shorter. Logo churn counts
-        churned accounts against accounts at period start. ARPA uses current MRR across active
-        accounts.
+        NRR = (start MRR + expansion - churned MRR) / start MRR over each account's own window,
+        measured from its start date and capped at 12 months. Accounts that started recently
+        contribute a shorter window, so the blend sits below a strict 12 month figure for the same
+        accounts. Logo churn counts churned accounts against accounts at period start. ARPA uses
+        current MRR across active accounts.
       </p>
     </section>
   );

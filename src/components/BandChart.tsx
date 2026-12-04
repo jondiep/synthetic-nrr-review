@@ -26,7 +26,7 @@ export function BandChart({ accounts }: Props) {
           return (
             <div className="band-row" key={stat.key}>
               <p className="band-label">{stat.key}</p>
-              <div className="band-track">
+              <div className="band-track" aria-hidden="true">
                 <span className="band-fill" style={{ width: `${width}%` }} />
               </div>
               <p className="band-count">

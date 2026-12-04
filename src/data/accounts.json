@@ -380,7 +380,7 @@
     "tickets_90d": 2,
     "days_to_first_value": 56,
     "churned": true,
-    "churn_date": "2026-03-19",
+    "churn_date": "2025-12-19",
     "expansion_mrr": 0
   },
   {
@@ -716,7 +716,7 @@
     "tickets_90d": 4,
     "days_to_first_value": 27,
     "churned": true,
-    "churn_date": "2025-12-15",
+    "churn_date": "2025-03-15",
     "expansion_mrr": 0
   },
   {
@@ -1820,7 +1820,7 @@
     "tickets_90d": 10,
     "days_to_first_value": 34,
     "churned": true,
-    "churn_date": "2026-06-05",
+    "churn_date": "2026-03-05",
     "expansion_mrr": 0
   },
   {
@@ -1916,7 +1916,7 @@
     "tickets_90d": 4,
     "days_to_first_value": 18,
     "churned": true,
-    "churn_date": "2026-07-18",
+    "churn_date": "2026-01-18",
     "expansion_mrr": 0
   },
   {
@@ -2108,7 +2108,7 @@
     "tickets_90d": 5,
     "days_to_first_value": 19,
     "churned": true,
-    "churn_date": "2025-12-10",
+    "churn_date": "2025-08-10",
     "expansion_mrr": 0
   },
   {
@@ -2156,7 +2156,7 @@
     "tickets_90d": 1,
     "days_to_first_value": 60,
     "churned": true,
-    "churn_date": "2026-02-08",
+    "churn_date": "2025-08-08",
     "expansion_mrr": 0
   },
   {
@@ -2204,7 +2204,7 @@
     "tickets_90d": 4,
     "days_to_first_value": 22,
     "churned": true,
-    "churn_date": "2026-02-01",
+    "churn_date": "2025-12-01",
     "expansion_mrr": 0
   },
   {
@@ -2396,7 +2396,7 @@
     "tickets_90d": 1,
     "days_to_first_value": 33,
     "churned": true,
-    "churn_date": "2025-12-11",
+    "churn_date": "2025-03-11",
     "expansion_mrr": 0
   },
   {
@@ -2636,7 +2636,7 @@
     "tickets_90d": 10,
     "days_to_first_value": 12,
     "churned": true,
-    "churn_date": "2025-11-18",
+    "churn_date": "2025-06-18",
     "expansion_mrr": 0
   },
   {
