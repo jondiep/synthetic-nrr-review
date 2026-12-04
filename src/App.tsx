@@ -13,11 +13,12 @@ import { TierChart } from './components/TierChart';
 import { bandOf, byTier, hasFullYear, summarize } from './lib/metrics';
 import { pct } from './lib/format';
 import type { Account } from './lib/types';
+import { FILTER_KEYS, readFilters, writeFilters } from './lib/urlState';
 
 const accounts = accountsJson as unknown as Account[];
 
 export default function App() {
-  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+  const [filters, setFilters] = useState<FilterState>(() => readFilters(window.location.search));
 
   const filtered = useMemo(
     () =>
@@ -53,6 +54,26 @@ export default function App() {
   useEffect(() => {
     document.title = `Where a ${pct(all.nrr)} NRR hides its leak`;
   }, [all.nrr]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    for (const key of FILTER_KEYS) params.delete(key);
+    for (const [key, value] of new URLSearchParams(writeFilters(filters))) {
+      params.set(key, value);
+    }
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${query === '' ? '' : `?${query}`}${window.location.hash}`,
+    );
+  }, [filters]);
+
+  useEffect(() => {
+    const onPopState = () => setFilters(readFilters(window.location.search));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const activeCount = (Object.keys(filters) as Array<keyof FilterState>).filter(
     (key) => filters[key] !== 'all',
