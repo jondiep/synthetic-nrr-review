@@ -26,7 +26,7 @@ Company names, seat counts, revenue and churn events come from a fixed seed. The
 | `src/data/accounts.json` | The generated accounts used by the page |
 | `scripts/generate-data.ts` | Seeded generator for `accounts.json` |
 | `scripts/seed-sweep.ts` | Seed robustness check; writes only to the OS temp directory |
-| `tests/` | Node test suite for the data invariants, the read logic and the CSV export |
+| `tests/` | Node test suite for the data invariants, the read logic, URL state, the CSV export and the table footnote |
 | `.github/workflows/ci.yml` | Tests and build on every push |
 | `sites.manifest.json`, `worker/` | Static deploy manifest and asset worker from the earlier host; the live site is built from `dist/` and deployed on Vercel |
 
@@ -77,7 +77,7 @@ Open http://127.0.0.1:5173. For a production build, run `npm run build`.
 
 ## Filters, links and export
 
-The four filters (tier, industry, cohort and integration band) write to the query string, one parameter each, omitted when set to all. `/?tier=Growth&band=0-2` opens that view directly, survives a reload and can be sent to someone else. Every value is validated against the known lists, so a hand-edited or stale URL falls back to all rather than rendering a broken view. Changes replace the current history entry instead of adding one, so cycling the dropdowns does not fill the back button.
+The four filters (tier, industry, cohort and integration band) write to the query string, one parameter each, omitted when set to all. `/?tier=Growth&band=0-2` opens that view directly, survives a reload and can be sent to someone else. Every value is validated against the known lists, so a hand-edited or stale URL falls back to all rather than rendering a broken view. A combination with no matching accounts shows an empty table and says so in the footnote. Changes replace the current history entry instead of adding one, so cycling the dropdowns does not fill the back button.
 
 The method note sits behind a native disclosure under the KPI cards, labelled "How these numbers are calculated". It holds the same paragraph as before, including the strict 12 month comparison, and opens without JavaScript.
 
@@ -89,7 +89,7 @@ The method note sits behind a native disclosure under the KPI cards, labelled "H
 npm test
 ```
 
-The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source, the read logic and the CSV export. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
+The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source, the read logic, URL state, the CSV export and the table footnote. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
 
 - the cohort window is 365 days and one constant feeds the calculation, the caption and the observation rule
 - 180 accounts and 180 unique ids
@@ -105,6 +105,7 @@ The suite uses Node's built-in test runner with the `tsx` loader already in devD
 - the read quotes the computed figures, states the small-sample case, and keeps the two frozen paragraphs
 - the CSV header order, quoting, empty churn date, row count and raw MRR
 - the filter query string round-trips, and unknown, empty or repeated values fall back cleanly
+- the table footnote reads cleanly for an empty view and reports the churned share otherwise
 
 ## Seed robustness
 
