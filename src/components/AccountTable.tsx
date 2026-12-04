@@ -6,7 +6,7 @@ import {
   isAtRisk,
   tenureMonths,
 } from '../lib/metrics';
-import { count, money, pct } from '../lib/format';
+import { churnFootnote, count, money } from '../lib/format';
 import { TIERS, type Account } from '../lib/types';
 import { csvFilename, toCsv } from '../lib/csv';
 import type { FilterState } from './Filters';
@@ -256,8 +256,7 @@ export function AccountTable({ accounts, filters }: Props) {
         </p>
       )}
       <p className="table-foot">
-        {pct(accounts.length > 0 ? (accounts.filter((a) => a.churned).length / accounts.length) * 100 : null)}{' '}
-        of accounts in view are churned.
+        {churnFootnote(accounts.filter((account) => account.churned).length, accounts.length)}
       </p>
     </section>
   );
