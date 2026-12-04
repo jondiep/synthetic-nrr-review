@@ -6,7 +6,7 @@
  * - Churn counts are fixed per tier and cohort, then filled with the highest
  *   propensity accounts in each cell. That keeps the cohort curve readable and
  *   puts churn where the thesis says it lives.
- * - Enterprise churn is a single account, so expansion carries the tier to about 107.
+ * - Enterprise churn is a single account, so expansion carries the tier to about 114.
  * - Growth churn sits in accounts with fewer than three integrations and four or
  *   more tickets, which is the largest driver in the view.
  * - Starter churn sits almost entirely above 21 days to first value.
@@ -168,15 +168,18 @@ function weightedIndex(weights: number[]): number {
 }
 
 function seatsFor(tier: Tier): number {
-  if (tier === 'Starter') return rint(1, 6);
-  if (tier === 'Growth') return rint(8, 45);
-  return rint(120, 1400);
+  // Skewed high so Starter contributes a few points of ARR rather than 4%.
+  if (tier === 'Starter') return 1 + Math.floor(Math.pow(rand(), 0.5) * 25);
+  if (tier === 'Growth') return rint(40, 200);
+  // Skewed low so the 250-700 band averages near 340 seats rather than 475,
+  // which is what keeps Enterprise near 55% of starting MRR at these rates.
+  return 250 + Math.floor(Math.pow(rand(), 4) * 451);
 }
 
 const SEAT_RATE: Record<Tier, [number, number]> = {
-  Starter: [38, 46],
-  Growth: [55, 68],
-  Enterprise: [85, 110],
+  Starter: [40, 70],
+  Growth: [80, 100],
+  Enterprise: [105, 135],
 };
 
 const PLATFORM_FEE: Record<Tier, number> = {
@@ -298,10 +301,10 @@ for (const account of accounts) {
     account.tier === 'Enterprise' ? 0 : account.integrations >= 6 ? 0.03 : account.integrations >= 3 ? 0.01 : 0;
   const pct =
     account.tier === 'Starter'
-      ? rnum(0.05, 0.15)
+      ? rnum(0.06, 0.16)
       : account.tier === 'Growth'
-        ? rnum(0.115, 0.215)
-        : rnum(0.045, 0.125);
+        ? rnum(0.13, 0.23)
+        : rnum(0.12, 0.22);
   account.expansion_mrr = roundTo(account.mrr * (pct + integrationBonus), 10);
 }
 
