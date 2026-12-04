@@ -1,0 +1,85 @@
+import { useEffect, useMemo, useState } from 'react';
+import accountsJson from './data/accounts.json';
+import { AccountTable } from './components/AccountTable';
+import { BandChart } from './components/BandChart';
+import { CohortChart } from './components/CohortChart';
+import { EMPTY_FILTERS, Filters, type FilterState } from './components/Filters';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { KpiStrip } from './components/KpiStrip';
+import { ReadOut } from './components/ReadOut';
+import { TierChart } from './components/TierChart';
+import { bandOf, summarize } from './lib/metrics';
+import { pct } from './lib/format';
+import type { Account } from './lib/types';
+
+const accounts = accountsJson as unknown as Account[];
+
+export default function App() {
+  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+
+  const filtered = useMemo(
+    () =>
+      accounts.filter(
+        (account) =>
+          (filters.tier === 'all' || account.tier === filters.tier) &&
+          (filters.industry === 'all' || account.industry === filters.industry) &&
+          (filters.cohort === 'all' || account.cohort === filters.cohort) &&
+          (filters.band === 'all' || bandOf(account.integrations) === filters.band),
+      ),
+    [filters],
+  );
+
+  const tierScope = useMemo(
+    () =>
+      accounts.filter(
+        (account) =>
+          (filters.industry === 'all' || account.industry === filters.industry) &&
+          (filters.cohort === 'all' || account.cohort === filters.cohort) &&
+          (filters.band === 'all' || bandOf(account.integrations) === filters.band),
+      ),
+    [filters],
+  );
+
+  const all = useMemo(() => summarize(accounts), []);
+  const current = useMemo(() => summarize(filtered), [filtered]);
+
+  useEffect(() => {
+    document.title = `Where a ${pct(all.nrr)} NRR hides its leak`;
+  }, [all.nrr]);
+
+  const activeCount = (Object.keys(filters) as Array<keyof FilterState>).filter(
+    (key) => filters[key] !== 'all',
+  ).length;
+
+  return (
+    <div className="page">
+      <Header />
+
+      <main className="wrap main">
+        <KpiStrip current={current} all={all} />
+
+        <Filters
+          filters={filters}
+          onChange={setFilters}
+          onReset={() => setFilters(EMPTY_FILTERS)}
+          shown={filtered.length}
+          total={accounts.length}
+          activeCount={activeCount}
+        />
+
+        <TierChart accounts={tierScope} tierFiltered={filters.tier !== 'all'} />
+
+        <div className="chart-grid">
+          <BandChart accounts={filtered} />
+          <CohortChart accounts={filtered} />
+        </div>
+
+        <ReadOut accounts={filtered} summary={current} />
+        <AccountTable accounts={filtered} />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
