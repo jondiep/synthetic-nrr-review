@@ -104,6 +104,7 @@ The suite uses Node's built-in test runner with the `tsx` loader already in devD
 - every figure quoted in the portfolio write-up, including the strict 12 month read
 - the read quotes the computed figures, states the small-sample case, and keeps the two frozen paragraphs
 - the CSV header order, quoting, empty churn date, row count and raw MRR
+- the filter query string round-trips, and unknown, empty or repeated values fall back cleanly
 
 ## Seed robustness
 

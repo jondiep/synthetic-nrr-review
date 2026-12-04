@@ -13,7 +13,7 @@ import { TierChart } from './components/TierChart';
 import { bandOf, byTier, hasFullYear, summarize } from './lib/metrics';
 import { pct } from './lib/format';
 import type { Account } from './lib/types';
-import { FILTER_KEYS, readFilters, writeFilters } from './lib/urlState';
+import { readFilters, writeFilters } from './lib/urlState';
 
 const accounts = accountsJson as unknown as Account[];
 
@@ -56,11 +56,7 @@ export default function App() {
   }, [all.nrr]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    for (const key of FILTER_KEYS) params.delete(key);
-    for (const [key, value] of new URLSearchParams(writeFilters(filters))) {
-      params.set(key, value);
-    }
+    const params = writeFilters(filters, new URLSearchParams(window.location.search));
     const query = params.toString();
     window.history.replaceState(
       null,

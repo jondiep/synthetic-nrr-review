@@ -18,13 +18,15 @@ export function readFilters(search: string): FilterState {
   };
 }
 
-/** Writes the filter state as a query string, omitting every filter set to "all". */
-export function writeFilters(filters: FilterState): string {
-  const params = new URLSearchParams();
+/** Writes the filter state into a query, omitting every filter set to "all". */
+export function writeFilters(
+  filters: FilterState,
+  base: URLSearchParams = new URLSearchParams(),
+): URLSearchParams {
   for (const key of FILTER_KEYS) {
     const value = filters[key];
-    if (value !== 'all') params.set(key, value);
+    if (value === 'all') base.delete(key);
+    else base.set(key, value);
   }
-  const query = params.toString();
-  return query === '' ? '' : `?${query}`;
+  return base;
 }

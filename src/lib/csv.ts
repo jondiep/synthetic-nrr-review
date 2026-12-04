@@ -3,7 +3,7 @@ import { currentMrr, isAtRisk, tenureMonths } from './metrics';
 import type { Account } from './types';
 import { FILTER_KEYS } from './urlState';
 
-export const CSV_HEADERS = [
+const CSV_HEADERS = [
   'Account',
   'Tier',
   'Industry',
