@@ -112,7 +112,7 @@ Growth is the lowest tier in most seeds, not in all of them. The churn rules are
 
 ## Links and print
 
-The source is public at [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review). The footer links to it, next to an email link to the author, both with `rel="noopener noreferrer"`.
+The source is public at [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review). The footer links to it, next to the author's LinkedIn profile, both with `rel="noopener noreferrer"`.
 
 Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one.
 
