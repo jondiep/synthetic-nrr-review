@@ -28,7 +28,7 @@ Current sentence, if your write-up carries the private-repo wording: "Every figu
 
 Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review), and the page itself is live at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app)."
 
-Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://nrr-case-study.vercel.app`. The page footer links the source next to the author's LinkedIn profile, and the case study links the repo and the live page in its intro.
+Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://nrr-case-study.vercel.app`. The page footer links the source next to the author's LinkedIn profile, and the case study's guide line links the repo ("Read the source on GitHub") next to the live analysis.
 
 ## 4. Layout, if the write-up describes the order of the page
 
@@ -47,6 +47,15 @@ These are asserted by `tests/data-invariants.test.mjs` against the committed see
 - all 15 churned Starter accounts above 21 days to first value
 - the cut reconciliation: 13 Growth plus 13 of 15 Starter at two or fewer integrations, with the remainder two Starter at 3-5 and one Enterprise at 6+
 
+## 6. Claims the page does not support
+
+An earlier draft of the case study carried three specifics that are not in the page, the tests or the repository:
+
+- **A queue at day 14.** The recommendation names a milestone with an owner and a primary onboarding metric. It states no timeline, no queue and no triggered step. Do not reintroduce one without adding it to the page first.
+- **Three guardrails with targets.** The word guardrail does not appear anywhere in the repository. The recommendation makes three moves, not three guardrails, and it states no targets.
+- **"seats, logins or licenses".** The recommendation says "instead of seats or logins". The dataset has no licence count.
+- **"the tier that looked smallest held every churner".** Growth is the middle tier by account count (60 of 180) and by revenue share (34.8 percent), and it held 13 of the 29 churners; Starter held 15. The Growth fact that holds is narrower: all 13 of its churners sat at two or fewer integrations. State that instead.
+
 ## Search list
 
 Search the write-up for these strings and fix only the ones that appear:
@@ -56,5 +65,8 @@ Search the write-up for these strings and fix only the ones that appear:
 - `116 accounts`, `101.1`, `89.2`
 - `pulls the headline down`
 - `github.com/jondiep/synthetic-nrr-review` (confirm the link is present and points to the public repo)
+- `day 14`, `queue`
+- `guardrail`, `targets`
+- `every churner`, `smallest`, `licenses`
 
 Anything not on this list is unchanged by the page corrections.
