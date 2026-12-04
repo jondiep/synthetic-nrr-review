@@ -1,6 +1,6 @@
 # Changes the portfolio write-up needs
 
-The page changed in four ways that the write-up quotes directly: the cohort panel now uses a 12 month window, the strict NRR figures moved, the repository is public and linked, and the recommendation block moved. The repository, the live page and the case study are all in place as of 2026-12-04: the page is at https://nrr-case-study.vercel.app and the case study links both it and the repo.
+The page changed in four ways that the write-up quotes directly: the cohort panel now uses a 12 month window, the strict NRR figures moved, the repository is public and linked, and the recommendation block moved. The repository, the live page and the case study are all in place as of 2026-12-04: the page is at https://jondiep-portfolio.vercel.app/work/nrr/ and the case study links both it and the repo.
 
 Where the external write-up phrases a claim differently, match on the numbers and the direction of the argument, not on the exact wording. There is a search list at the end.
 
@@ -26,9 +26,9 @@ The page now carries both figures in the KPI card note and the method disclosure
 
 Current sentence, if your write-up carries the private-repo wording: "Every figure below comes from that dataset and is reproducible from the seeded generator. The repository is private, so there is no public link."
 
-Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review), and the page itself is live at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app)."
+Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review), and the page itself is live at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/)."
 
-Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://nrr-case-study.vercel.app`. The page footer links the source next to the author's LinkedIn profile, and the case study's guide line links the repo ("Read the source on GitHub") next to the live analysis.
+Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://nrr-case-study.vercel.app`. That standalone deployment was retired on 2026-12-04; the page is now served only from `https://jondiep-portfolio.vercel.app/work/nrr/`. The page footer links the source next to the author's LinkedIn profile, and the case study's guide line links the repo ("Read the source on GitHub") next to the live analysis.
 
 ## 4. Layout, if the write-up describes the order of the page
 

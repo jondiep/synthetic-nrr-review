@@ -2,7 +2,7 @@
 
 A one-page revenue review of 180 synthetic B2B SaaS accounts, covering signups from 2025-Q1 through 2026-Q1.
 
-Live page: [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). Source: [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review).
+Live page: [jondiep-portfolio.vercel.app/work/nrr](https://jondiep-portfolio.vercel.app/work/nrr/). Source: [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review).
 
 The question: where does net revenue retention leak when the headline number looks healthy? The page splits retention by integration depth, plan tier and signup cohort, then names the segment driving the leak. A rules-based "read" summarises the current view. No model is called.
 
@@ -125,7 +125,7 @@ Growth is the lowest tier in most seeds, not in all of them. The churn rules are
 
 The source is public at [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review). The footer links to it, next to the author's LinkedIn profile, both with `rel="noopener noreferrer"`.
 
-The live page is the static `dist/` build deployed on Vercel at [nrr-case-study.vercel.app](https://nrr-case-study.vercel.app). The build is also copied into the portfolio and served there at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/), which is the copy the canonical link in `index.html` names. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
+The live page is the static `dist/` build copied into the portfolio and served at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/), which is the URL the canonical link in `index.html` names. The earlier standalone Vercel deployment has been retired. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
 
 Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one. The method note prints as its summary line; open the disclosure first if the paragraph should appear on paper.
 
