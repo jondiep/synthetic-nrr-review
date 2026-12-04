@@ -19,7 +19,7 @@ Company names, seat counts, revenue and churn events come from a fixed seed. The
 | `index.html` | Page shell and pre-render title fallback |
 | `src/main.tsx` | React entry point |
 | `src/App.tsx` | Page composition, filters and computed title |
-| `src/components/` | KPI strip, filters, tier chart, band chart, cohort chart, read, table, footer |
+| `src/components/` | KPI strip, filters, tier chart, band chart, cohort chart, read, recommendation, table, footer |
 | `src/lib/` | Types, metrics, read logic and formatting |
 | `src/data/accounts.json` | The generated accounts used by the page |
 | `scripts/generate-data.ts` | Seeded generator for `accounts.json` |
@@ -54,7 +54,7 @@ Derived figures:
 - Net revenue retention: `(starting MRR + expansion - churned MRR) / starting MRR` over each account's own window, capped at 12 months.
 - Gross logo churn: churned accounts divided by accounts in view.
 - ARPA: current MRR divided by active accounts.
-- Cohort churn: accounts that churned inside the fixed 90 day window from their start, divided by accounts with at least 90 days of observation.
+- Cohort churn: accounts that churned inside the fixed 12 month window from their start, divided by accounts with at least 365 days of observation. Cohorts without a full window render as n/a.
 
 ## Regenerate the data
 
@@ -81,7 +81,7 @@ npm test
 
 The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source and the read logic. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
 
-- the cohort window is 90 days and one constant feeds both the calculation and the caption
+- the cohort window is 365 days and one constant feeds the calculation, the caption and the observation rule
 - 180 accounts and 180 unique ids
 - the 24/60/96 tier split
 - 29 churned accounts
@@ -90,7 +90,8 @@ The suite uses Node's built-in test runner with the `tsx` loader already in devD
 - average price per seat ordering: Enterprise above Growth above Starter
 - positive seat and MRR values
 - the 0-2 integration band near 23 percent churn across about 111 accounts
-- churn inside the 90 day window, and a churn date after every start date
+- a populated panel for the three fully observed cohorts, n/a for the other two, and a churn date after every start date
+- every figure quoted in the portfolio write-up, including the strict 12 month read
 - the read quotes the computed figures, states the small-sample case, and keeps the two frozen paragraphs
 
 ## Seed robustness
@@ -103,20 +104,26 @@ The suite uses Node's built-in test runner with the `tsx` loader already in devD
 | 0-2 band churn between 22 and 24 percent | 6 of 20 (range 21.2 to 26.5) |
 | All-account NRR between 103 and 106 percent | 15 of 20 (range 100.2 to 105.9) |
 | Enterprise share between 50 and 60 percent | 18 of 20 (range 54.3 to 63.1) |
-| At least one churner inside 90 days | 20 of 20 |
+| At least one churner inside the 12 month window | 20 of 20 |
 
 Growth is the lowest tier in most seeds, not in all of them. The churn rules are structural, but the tier ranking is not guaranteed at 60 Growth accounts, and the committed seed is one where it holds. Read the page as a demonstration of method, not as a claim that Growth always leaks.
+
+## Links and print
+
+The footer links to the author's email. The source repository is currently private, so the page does not link it and shows no link that would 404; a public source of truth can replace that once one exists.
+
+Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one.
 
 ## Decisions and tradeoffs
 
 **The data is seeded and synthetic.** A fixed seed keeps every load and every run identical, so the dashboard is a stable demonstration of method, not a live report. It also means the numbers cannot be used as a market benchmark.
 
-**The cohort window is fixed at 90 days.** One exported constant, `COHORT_WINDOW_DAYS`, drives the calculation, the caption and the exclusion note, so the text and the bars cannot drift apart. Every cohort is measured over the same window, and accounts with less observation are excluded rather than compared unfairly. About a third of churners leave two months after their start date, keyed to the account id so the rule is stable and does not consume the random stream that sets expansion. Nine of the 29 churners now leave inside the window, and the bars read 0.0 to 8.8 percent. One cohort still reads 0.0 percent because none of its six churners left that early; the caption explains that accounts without 90 days of observation are excluded.
+**The cohort window is fixed at 12 months.** One exported constant, `COHORT_WINDOW_DAYS`, drives the calculation, the caption, the observation rule and the exclusion note, so the text and the bars cannot drift apart. Every cohort is measured over the same window, and a cohort with less than 365 days of observation renders as n/a rather than being padded or estimated. Against the 30 Sep 2026 review date, 2025-Q1, 2025-Q2 and 2025-Q3 have a full window and read 22.5, 21.1 and 16.7 percent; 2025-Q4 and 2026-Q1 are still short of a year and show n/a. Churn in this dataset is spread across the year, so a 90 day cut caught too little of it to read. The window moved and no churn date changed in that pass.
 
 **Enterprise revenue share is capped at 50 to 60 percent.** Without a cap, Enterprise would carry most of starting MRR and the blended view would mostly report Enterprise behaviour, which makes tier and ARPA comparisons less useful. The fix widened the seat bands and kept per-seat ordering (Enterprise above Growth above Starter) instead of raising per-seat prices to chase a ratio.
 
 **The tier split and churn counts are fixed on purpose.** 24 Enterprise, 60 Growth and 96 Starter accounts, and 29 churned accounts, keep the segment comparisons readable at this sample size. The churn rules put most churn in Growth accounts with two or fewer integrations and four or more tickets, which is the story the page is built to show.
 
-**The blended NRR mixes window lengths.** Each account is measured over its own window, capped at 12 months. An account that started in 2026-Q1 has about six months of expansion in the headline figure, so the blend sits below a strict 12 month NRR for the same accounts, and part of the tier gap is signup age rather than tier behaviour. Annualising the young accounts would raise the headline; I kept the raw figure and say so in the method note instead of mixing two definitions.
+**The blended NRR mixes window lengths.** Each account is measured over its own window, capped at 12 months. Accounts that started in 2025-Q4 or 2026-Q1 contribute less than a year of observation, which lifts the headline. The blend reads 105.5 percent, while the 114 accounts with a full 12 months read 101.7 percent and Growth on that same basis reads 90.6 percent. The mixed windows flatten the headline and understate the leak, and the page says so in the method note.
 
 **The merged feature branches stay in the local clone.** `fix/generator-targets`, `test/data-invariants` and `docs/readme` are kept as the record of the review sequence rather than deleted after merge. They are local; origin carries `master` only.

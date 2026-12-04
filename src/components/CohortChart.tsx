@@ -26,13 +26,17 @@ export function CohortChart({ accounts }: Props) {
         <div>
           <h2 id="cohort-heading">Churn by cohort</h2>
           <p className="panel-note">
-            Share of each signup cohort that churned within its first {COHORT_WINDOW_DAYS} days.
-            Accounts with less than {COHORT_WINDOW_DAYS} days of observation are excluded.
+            Share of each signup cohort that churned within its first {COHORT_WINDOW_DAYS} days of
+            signup. Cohorts with less than {COHORT_WINDOW_DAYS} days of observation show n/a.
           </p>
         </div>
       </div>
 
-      <div className="chart-body" role="img" aria-label={`Churn by cohort. ${summary}.`}>
+      <div
+        className="chart-body"
+        role="img"
+        aria-label={`Churn by cohort within the first ${COHORT_WINDOW_DAYS} days of signup. ${summary}.`}
+      >
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="cohort-svg" aria-hidden="true">
           <line
             x1="12"

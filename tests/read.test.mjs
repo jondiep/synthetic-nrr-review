@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MIN_READABLE_SAMPLE, RECOMMENDATION, buildRead } from '../src/lib/read.ts';
+import {
+  MIN_READABLE_SAMPLE,
+  RECOMMENDATION,
+  buildRead,
+  topChurn,
+} from '../src/lib/read.ts';
 import { money, pct } from '../src/lib/format.ts';
 
 const summary = {
@@ -30,11 +35,11 @@ const bands = [
 ];
 
 const cohorts = [
-  { key: '2025-Q1', accounts: 40, churned: 2, rate: 5 },
-  { key: '2025-Q2', accounts: 38, churned: 3, rate: 7.9 },
-  { key: '2025-Q3', accounts: 36, churned: 0, rate: 0 },
-  { key: '2025-Q4', accounts: 34, churned: 3, rate: 8.8 },
-  { key: '2026-Q1', accounts: 32, churned: 1, rate: 3.1 },
+  { key: '2025-Q1', accounts: 40, churned: 9, rate: 22.5 },
+  { key: '2025-Q2', accounts: 38, churned: 8, rate: 21.1 },
+  { key: '2025-Q3', accounts: 36, churned: 6, rate: 16.7 },
+  { key: '2025-Q4', accounts: 0, churned: 0, rate: null },
+  { key: '2026-Q1', accounts: 0, churned: 0, rate: null },
 ];
 
 test('the read quotes the computed figures rather than fixed numbers', () => {
@@ -49,7 +54,7 @@ test('the read quotes the computed figures rather than fixed numbers', () => {
   assert.ok(read.sentences[1].includes('0-2'), read.sentences[1]);
   assert.ok(read.sentences[2].includes('Growth'), read.sentences[2]);
   assert.ok(read.sentences[2].includes(pct(93.6)), read.sentences[2]);
-  assert.ok(read.sentences[2].includes(pct(8.8)), read.sentences[2]);
+  assert.ok(read.sentences[2].includes(pct(22.5)), read.sentences[2]);
 });
 
 test('a view below the readable sample says so and makes no claim', () => {
@@ -68,12 +73,46 @@ test('a single tier in view is described as the only tier, not the lowest', () =
   assert.match(read.sentences[2], /Growth is the only tier in view at 93\.6% NRR/);
 });
 
-test('missing cohort rates do not break the read', () => {
-  const empty = cohorts.map((cohort) => ({ ...cohort, accounts: 0, churned: 0, rate: null }));
-  const read = buildRead(summary, bands, tiers, empty);
+test('an all-zero field is reported as no churn, not as a worst segment', () => {
+  const emptyBands = bands.map((band) => ({ ...band, churned: 0, rate: 0 }));
+  const emptyCohorts = cohorts.map((cohort) => ({ ...cohort, churned: 0, rate: 0 }));
+  const read = buildRead(summary, emptyBands, tiers, emptyCohorts);
 
-  assert.equal(read.sentences.length, 3);
-  assert.ok(read.sentences[2].includes('n/a'), read.sentences[2]);
+  assert.match(read.sentences[1], /No account in this view has churned/);
+  assert.match(read.sentences[2], /no cohort in view has churned inside 365 days/);
+  assert.doesNotMatch(read.sentences.join(' '), /worst at 0\.0%/);
+});
+
+test('tied churn rates name every segment that shares the top rate', () => {
+  const tiedCohorts = cohorts.map((cohort) =>
+    cohort.key === '2025-Q2' ? { ...cohort, rate: 22.5 } : cohort,
+  );
+  const read = buildRead(summary, bands, tiers, tiedCohorts);
+
+  assert.match(read.sentences[2], /2025-Q1 and 2025-Q2 cohorts share the worst rate at 22\.5%/);
+  assert.ok(!read.sentences[2].includes('2025-Q3 cohort'), read.sentences[2]);
+});
+
+test('tied band rates name both bands', () => {
+  const tiedBands = bands.map((band) =>
+    band.key === '3-5' ? { ...band, rate: 23.4, churned: 11 } : band,
+  );
+  const read = buildRead(summary, tiedBands, tiers, cohorts);
+
+  assert.match(read.sentences[1], /0-2 and 3-5 bands share the worst rate at 23\.4%/);
+});
+
+test('topChurn returns no keys for zero rates and every key for a tie', () => {
+  assert.deepEqual(topChurn(bands).keys, ['0-2']);
+  assert.equal(topChurn(bands).rate, 23.4);
+
+  const zero = bands.map((band) => ({ ...band, rate: 0 }));
+  assert.deepEqual(topChurn(zero), { keys: [], rate: 0 });
+
+  const tied = bands.map((band) => ({ ...band, rate: 10 }));
+  assert.deepEqual(topChurn(tied).keys, ['0-2', '3-5', '6+']);
+
+  assert.deepEqual(topChurn([]), { keys: [], rate: null });
 });
 
 test('the two frozen paragraphs are unchanged and follow the copy rules', () => {
