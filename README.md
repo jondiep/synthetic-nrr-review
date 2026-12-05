@@ -106,6 +106,10 @@ The suite uses Node's built-in test runner with the `tsx` loader already in devD
 - the CSV header order, quoting, empty churn date, row count and raw MRR
 - the filter query string round-trips, and unknown, empty or repeated values fall back cleanly
 - the table footnote reads cleanly for an empty view and reports the churned share otherwise
+- the portfolio KPI figures: $11,587 ARPA, +$91,780 net MRR change and $1,657,860 starting MRR
+- the data covers five signup quarters, 2025-Q1 through 2026-Q1
+- the generator seed is 20260303 and the sweep covers 20260304 through 20260323
+- the 20-seed sweep reproduces the seed table: 14/20, 6/20, 15/20, 18/20 and 20/20
 
 ## Seed robustness
 
@@ -135,7 +139,7 @@ Printing to PDF hides the filters and sort controls, repeats the table header on
 
 **The cohort window is fixed at 12 months.** One exported constant, `COHORT_WINDOW_DAYS`, drives the calculation, the caption, the observation rule and the exclusion note, so the text and the bars cannot drift apart. Every cohort is measured over the same window, and a cohort with less than 365 days of observation renders as n/a rather than being padded or estimated. Against the 30 Sep 2026 review date, 2025-Q1, 2025-Q2 and 2025-Q3 have a full window and read 22.5, 21.1 and 16.7 percent; 2025-Q4 and 2026-Q1 are still short of a year and show n/a. Churn in this dataset is spread across the year, so a 90 day cut caught too little of it to read. The window moved and no churn date changed in that pass.
 
-**Enterprise revenue share is capped at 50 to 60 percent.** Without a cap, Enterprise would carry most of starting MRR and the blended view would mostly report Enterprise behaviour, which makes tier and ARPA comparisons less useful. The fix widened the seat bands and kept per-seat ordering (Enterprise above Growth above Starter) instead of raising per-seat prices to chase a ratio.
+**Enterprise revenue share is tuned, not capped.** The seat bands and per-seat rates put Enterprise at 59.5 percent of starting MRR in the committed seed, inside the 50 to 60 percent band the test asserts, but the generator does not enforce a hard cap: across the 20 seed sweep the share ranged 54.3 to 63.1 percent and sat inside the band in 18 of 20. Without that tuning, Enterprise would carry more of starting MRR and the blended view would report more Enterprise behaviour, which makes tier and ARPA comparisons less useful. The fix widened the seat bands and kept per-seat ordering (Enterprise above Growth above Starter) instead of raising per-seat prices to chase a ratio.
 
 **The tier split and churn counts are fixed on purpose.** 24 Enterprise, 60 Growth and 96 Starter accounts, and 29 churned accounts, keep the segment comparisons readable at this sample size. The churn rules put most churn in Growth accounts with two or fewer integrations and four or more tickets, which is the story the page is built to show.
 

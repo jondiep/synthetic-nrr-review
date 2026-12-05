@@ -53,6 +53,7 @@ An earlier draft of the case study carried four specifics that are not in the pa
 
 - **A queue at day 14.** The recommendation names a milestone with an owner and a primary onboarding metric. It states no timeline, no queue and no triggered step. Do not reintroduce one without adding it to the page first.
 - **Three guardrails with targets.** The word guardrail does not appear in the page source or the tests. The recommendation makes three moves, not three guardrails, and it states no targets.
+- **A 50 to 60 percent Enterprise cap.** The 50 to 60 percent band is a test threshold for the committed seed, not a generator cap. Across the 20 seed sweep the share ranged 54.3 to 63.1 percent and sat inside the band in 18 of 20. Do not describe it as capped.
 - **"seats, logins or licenses".** The recommendation says "instead of seats or logins". The dataset has no licence count.
 - **"the tier that looked smallest held every churner".** Growth is the middle tier by account count (60 of 180) and by revenue share (34.8 percent), and it held 13 of the 29 churners; Starter held 15. The Growth fact that holds is narrower: all 13 of its churners sat at two or fewer integrations. State that instead.
 
@@ -89,5 +90,6 @@ Search the write-up for these strings and fix only the ones that appear:
 - `day 14`, `queue`
 - `guardrail`, `targets`
 - `every churner`, `smallest`, `licenses`
+- `caps at 50`, `capped at 50`, `hard cap`
 
 Anything not on this list is unchanged by the page corrections.

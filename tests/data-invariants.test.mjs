@@ -10,6 +10,8 @@ const read = (path) => readFileSync(join(root, path), 'utf8');
 const accounts = JSON.parse(read('src/data/accounts.json'));
 const metricsSource = read('src/lib/metrics.ts');
 const cohortChartSource = read('src/components/CohortChart.tsx');
+const generatorSource = read('scripts/generate-data.ts');
+const sweepSource = read('scripts/seed-sweep.ts');
 
 const TIERS = ['Starter', 'Growth', 'Enterprise'];
 const NRR_BANDS = { Starter: [94, 96], Growth: [92, 94], Enterprise: [108, 115] };
@@ -31,9 +33,16 @@ function summarize(list) {
     0,
   );
   const churned = list.filter((account) => account.churned).length;
+  const active = list.filter((account) => !account.churned);
+  const currentMrr = active.reduce((sum, account) => sum + account.mrr + account.expansion_mrr, 0);
   return {
     startMrr,
+    expansionMrr,
+    churnedMrr,
     churned,
+    currentMrr,
+    arpa: active.length > 0 ? currentMrr / active.length : null,
+    netNewMrr: expansionMrr - churnedMrr,
     nrr: ((startMrr + expansionMrr - churnedMrr) / startMrr) * 100,
     logoChurn: (churned / list.length) * 100,
   };
@@ -73,9 +82,31 @@ test('the tier split is Starter 96, Growth 60, Enterprise 24', () => {
   );
 });
 
+test('the data covers five signup quarters from 2025-Q1 through 2026-Q1', () => {
+  const quarters = [...new Set(accounts.map((account) => account.cohort))].sort();
+  assert.deepEqual(quarters, ['2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1']);
+  assert.ok(
+    accounts.every((account) => account.start_date >= '2025-01-01' && account.start_date < '2026-04-01'),
+    'every start date falls inside the five quarters',
+  );
+});
+
 test('29 of 180 accounts churned', () => {
   assert.equal(accounts.filter((account) => account.churned).length, 29);
   assert.equal(summarize(accounts).logoChurn.toFixed(1), '16.1');
+});
+
+test('the portfolio KPI figures match the committed seed', () => {
+  const all = summarize(accounts);
+  assert.equal(all.startMrr, 1_657_860, 'starting MRR');
+  assert.equal(Math.round(all.arpa), 11_587, 'ARPA');
+  assert.equal(all.netNewMrr, 91_780, 'net MRR change');
+});
+
+test('the documented generator and sweep seeds match the scripts', () => {
+  assert.match(generatorSource, /SEED = Number\(process\.env\.SEED \?\? 20260303\)/);
+  assert.match(sweepSource, /Array\.from\(\{ length: 20 \}/);
+  assert.match(sweepSource, /20260304 \+ index/);
 });
 
 test('the revenue mix sits inside the agreed bands', () => {
