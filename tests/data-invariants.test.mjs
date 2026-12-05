@@ -250,3 +250,24 @@ test('every figure quoted in the portfolio write-up holds for the committed seed
     .sort();
   assert.deepEqual(deeper, ['Enterprise:6+', 'Starter:3-5', 'Starter:3-5']);
 });
+
+test('26 of the 29 churners sit at two or fewer integrations', () => {
+  const churned = accounts.filter((account) => account.churned);
+  const atTwo = churned.filter((account) => account.integrations <= 2);
+
+  assert.equal(churned.length, 29, 'churned accounts');
+  assert.equal(atTwo.length, 26, 'churners at two or fewer integrations');
+  assert.equal(
+    churned.length - atTwo.length,
+    3,
+    'the sentence counts three churners outside the band',
+  );
+
+  const outside = churned
+    .filter((account) => account.integrations > 2)
+    .map((account) =>
+      account.integrations <= 5 ? `${account.tier}:3-5` : `${account.tier}:6+`,
+    )
+    .sort();
+  assert.deepEqual(outside, ['Enterprise:6+', 'Starter:3-5', 'Starter:3-5']);
+});
