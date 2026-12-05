@@ -2,7 +2,7 @@
 
 A one-page revenue review of 180 synthetic B2B SaaS accounts, covering signups from 2025-Q1 through 2026-Q1.
 
-Live page: [jondiep-portfolio.vercel.app/work/nrr](https://jondiep-portfolio.vercel.app/work/nrr/). Source: [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review).
+Live page: [jondiep-portfolio.vercel.app/work/nrr](https://jondiep-portfolio.vercel.app/work/nrr/), case 05 of the portfolio. Source: [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review).
 
 The question: where does net revenue retention leak when the headline number looks healthy? The page splits retention by integration depth, plan tier and signup cohort, then names the segment driving the leak. A rules-based "read" summarises the current view. No model is called.
 
@@ -28,7 +28,7 @@ Company names, seat counts, revenue and churn events come from a fixed seed. The
 | `scripts/seed-sweep.ts` | Seed robustness check; writes only to the OS temp directory |
 | `tests/` | Node test suite for the data invariants, the read logic, URL state, the CSV export and the table footnote |
 | `.github/workflows/ci.yml` | Tests and build on every push |
-| `sites.manifest.json`, `worker/` | Static deploy manifest and asset worker from the earlier host; the live site is built from `dist/` and deployed on Vercel |
+| `sites.manifest.json`, `worker/` | Static deploy manifest and asset worker from the earlier host; the live copy is a static `dist/` build inside the portfolio |
 
 ## Data model
 
@@ -125,7 +125,7 @@ Growth is the lowest tier in most seeds, not in all of them. The churn rules are
 
 The source is public at [github.com/jondiep/synthetic-nrr-review](https://github.com/jondiep/synthetic-nrr-review). The footer links to it, next to the author's LinkedIn profile, both with `rel="noopener noreferrer"`.
 
-The live page is the static `dist/` build copied into the portfolio and served at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/), which is the URL the canonical link in `index.html` names. The earlier standalone Vercel deployment has been retired. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
+The live page is the static `dist/` build copied into the portfolio and served at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/), which is the URL the canonical link and `og:url` in `index.html` name. To publish a change, run `npm run build` and copy `dist/` over `work/nrr/` in the portfolio repo; that folder's README repeats the commands. The earlier standalone Vercel deployment at `nrr-case-study.vercel.app` has been retired and now returns 404. `sites.manifest.json` and `worker/` are kept from the earlier static-host deployment and are not part of the live site.
 
 Printing to PDF hides the filters and sort controls, repeats the table header on every page, keeps chart cards and table rows from splitting, prints the dark surfaces as navy text on white, and keeps the KPI strip and the read on page one. The method note prints as its summary line; open the disclosure first if the paragraph should appear on paper.
 
@@ -140,6 +140,8 @@ Printing to PDF hides the filters and sort controls, repeats the table header on
 **The tier split and churn counts are fixed on purpose.** 24 Enterprise, 60 Growth and 96 Starter accounts, and 29 churned accounts, keep the segment comparisons readable at this sample size. The churn rules put most churn in Growth accounts with two or fewer integrations and four or more tickets, which is the story the page is built to show.
 
 **The blended NRR mixes window lengths.** Each account is measured over its own window, capped at 12 months. Accounts that started in 2025-Q4 or 2026-Q1 contribute less than a year of observation, which lifts the headline. The blend reads 105.5 percent, while the 114 accounts with a full 12 months read 101.7 percent and Growth on that same basis reads 90.6 percent. The mixed windows flatten the headline and understate the leak, and the page says so in the method disclosure.
+
+**The portfolio is the only home.** The analysis is served from the portfolio at `/work/nrr/` so a reader stays on one domain, and case 05 links it next to the source. The repo builds for that path, and the earlier standalone Vercel deployment has been retired. Keeping one live copy means a figure cannot drift between two deployments of the same page.
 
 **Filter state is shareable, so the URL is the interface.** The four filters round-trip through the query string with `replaceState`, which keeps a filtered view linkable without turning every dropdown change into a back button entry. Unknown values fall back to all, so an old link cannot break the page. The CSV export carries raw integers rather than the formatted strings on screen, so the file can be pivoted rather than just read.
 

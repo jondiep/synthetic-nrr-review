@@ -1,6 +1,6 @@
 # Changes the portfolio write-up needs
 
-The page changed in four ways that the write-up quotes directly: the cohort panel now uses a 12 month window, the strict NRR figures moved, the repository is public and linked, and the recommendation block moved. The repository, the live page and the case study are all in place as of 2026-12-04: the page is at https://jondiep-portfolio.vercel.app/work/nrr/ and the case study links both it and the repo.
+The page changed in four ways that the write-up quotes directly: the cohort panel now uses a 12 month window, the strict NRR figures moved, the repository is public and linked, and the recommendation block moved. The repository, the live page and the case study are all in place as of 2026-12-05: the page is at https://jondiep-portfolio.vercel.app/work/nrr/, the portfolio's case 05 links it and the repo, and the earlier standalone deployment returns 404.
 
 Where the external write-up phrases a claim differently, match on the numbers and the direction of the argument, not on the exact wording. There is a search list at the end.
 
@@ -28,7 +28,7 @@ Current sentence, if your write-up carries the private-repo wording: "Every figu
 
 Replacement: "Every figure below comes from that dataset and is reproducible from the generator in the [repo](https://github.com/jondiep/synthetic-nrr-review), and the page itself is live at [jondiep-portfolio.vercel.app/work/nrr/](https://jondiep-portfolio.vercel.app/work/nrr/)."
 
-Verified 2026-12-04: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://nrr-case-study.vercel.app`. That standalone deployment was retired on 2026-12-04; the page is now served only from `https://jondiep-portfolio.vercel.app/work/nrr/`. The page footer links the source next to the author's LinkedIn profile, and the case study's guide line links the repo ("Read the source on GitHub") next to the live analysis.
+Verified 2026-12-05: the repository is public and `https://github.com/jondiep/synthetic-nrr-review` returns 200 to an unauthenticated request, as does `https://jondiep-portfolio.vercel.app/work/nrr/`. The earlier `https://nrr-case-study.vercel.app` returns 404 with `DEPLOYMENT_NOT_FOUND`, so no document should link it as live. The page footer links the source next to the author's LinkedIn profile, and the portfolio's case 05 guide line links the live analysis at `/work/nrr/` next to the repo ("Read the source on GitHub").
 
 ## 4. Layout, if the write-up describes the order of the page
 
@@ -64,6 +64,18 @@ The page gained three controls after the earlier draft, none of which changes a 
 - The filters write to the URL, so a view can be linked: `/?tier=Growth&band=0-2` is a Growth account view on the 0-2 integration band. The URL updates without adding history entries, and unknown values fall back to all.
 - The accounts table has a "Download CSV" button that exports the current view, in the order on screen, with raw values rather than the formatted ones. The filename names the active filters.
 
+## 8. Where each copy lives
+
+| Surface | Location | What it holds |
+| --- | --- | --- |
+| Portfolio case 05 | https://jondiep-portfolio.vercel.app/#case-05 | The one-screen case and the primary link to the analysis |
+| Portfolio analysis | https://jondiep-portfolio.vercel.app/work/nrr/ | The static build, with `base` set to `/work/nrr/` and the canonical pointing at this path |
+| Standalone analysis | https://nrr-case-study.vercel.app | Retired; returns 404. Kept only as a historical note, not a live link |
+| Repository | https://github.com/jondiep/synthetic-nrr-review | Source, seeded data, tests and the docs that describe the live copy |
+| Case study doc | This artifact | The long-form write-up, with the same figures and a link to the portfolio copy |
+
+A change to a figure or a claim has to land in the repo first, then in the portfolio build copied from it, then in the case study. The tests assert the figures the write-up quotes, so a drift fails CI before it reaches the live page.
+
 ## Search list
 
 Search the write-up for these strings and fix only the ones that appear:
@@ -73,6 +85,7 @@ Search the write-up for these strings and fix only the ones that appear:
 - `116 accounts`, `101.1`, `89.2`
 - `pulls the headline down`
 - `github.com/jondiep/synthetic-nrr-review` (confirm the link is present and points to the public repo)
+- `nrr-case-study.vercel.app` (replace any live link with `jondiep-portfolio.vercel.app/work/nrr/`; the old domain returns 404)
 - `day 14`, `queue`
 - `guardrail`, `targets`
 - `every churner`, `smallest`, `licenses`
