@@ -69,6 +69,10 @@ test('the cohort window is 365 days and one constant drives the calculation and 
   assert.doesNotMatch(cohortChartSource, /first \d+ days/);
 });
 
+test('the analysis is dated 30 September 2026', () => {
+  assert.match(metricsSource, /AS_OF = '2026-09-30'/);
+});
+
 test('there are 180 accounts with 180 unique ids', () => {
   assert.equal(accounts.length, 180);
   const ids = accounts.map((account) => account.id);
