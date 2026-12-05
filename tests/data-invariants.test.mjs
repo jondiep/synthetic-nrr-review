@@ -12,6 +12,8 @@ const metricsSource = read('src/lib/metrics.ts');
 const cohortChartSource = read('src/components/CohortChart.tsx');
 const generatorSource = read('scripts/generate-data.ts');
 const sweepSource = read('scripts/seed-sweep.ts');
+const accountTableSource = read('src/components/AccountTable.tsx');
+const filtersSource = read('src/components/Filters.tsx');
 
 const TIERS = ['Starter', 'Growth', 'Enterprise'];
 const NRR_BANDS = { Starter: [94, 96], Growth: [92, 94], Enterprise: [108, 115] };
@@ -71,6 +73,18 @@ test('the cohort window is 365 days and one constant drives the calculation and 
 
 test('the analysis is dated 30 September 2026', () => {
   assert.match(metricsSource, /AS_OF = '2026-09-30'/);
+});
+
+test('the mobile table shows 24 rows and the CSV exports the full view', () => {
+  assert.match(accountTableSource, /accounts\.length > 24/);
+  assert.match(accountTableSource, /Showing the first 24 accounts/);
+  assert.match(accountTableSource, /toCsv\(rows\)/);
+  assert.doesNotMatch(accountTableSource, /toCsv\(rows\.slice/);
+});
+
+test('the filter panel has four filters', () => {
+  const keys = [...filtersSource.matchAll(/^  (tier|industry|cohort|band):/gm)].map((match) => match[1]);
+  assert.deepEqual([...new Set(keys)], ['tier', 'industry', 'cohort', 'band']);
 });
 
 test('there are 180 accounts with 180 unique ids', () => {
