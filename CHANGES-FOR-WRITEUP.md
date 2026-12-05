@@ -49,7 +49,7 @@ These are asserted by `tests/data-invariants.test.mjs` against the committed see
 
 ## 6. Claims the page does not support
 
-An earlier draft of the case study carried four specifics that are not in the page, the tests or the repository:
+An earlier draft of the case study or the portfolio copy carried five specifics that are not in the page, the tests or the repository:
 
 - **A queue at day 14.** The recommendation names a milestone with an owner and a primary onboarding metric. It states no timeline, no queue and no triggered step. Do not reintroduce one without adding it to the page first.
 - **Three guardrails with targets.** The word guardrail does not appear in the page source or the tests. The recommendation makes three moves, not three guardrails, and it states no targets.

@@ -89,7 +89,7 @@ The method note sits behind a native disclosure under the KPI cards, labelled "H
 npm test
 ```
 
-The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source, the read logic, URL state, the CSV export and the table footnote. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
+The suite uses Node's built-in test runner with the `tsx` loader already in devDependencies, makes no network calls, and checks the generated JSON, the metrics source, the read logic, URL state, the CSV export, the table footnote and the seed sweep. GitHub Actions runs `npm test` and `npm run build` on every push. It checks:
 
 - the cohort window is 365 days and one constant feeds the calculation, the caption and the observation rule
 - 180 accounts and 180 unique ids
