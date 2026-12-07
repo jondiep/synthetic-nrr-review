@@ -59,7 +59,7 @@ export function buildRead(
     return {
       sampleTooSmall: true,
       sentences: [
-        `This view holds ${summary.count} ${summary.count === 1 ? 'account' : 'accounts'}, too small a sample to read.`,
+        `This view holds ${summary.count} ${summary.count === 1 ? 'account' : 'accounts'}, too small a sample to read anything into.`,
       ],
     };
   }
@@ -70,7 +70,7 @@ export function buildRead(
   const tiersInView = tiers.filter((stat) => stat.accounts > 0);
   const tierPhrase =
     tiersInView.length === 1
-      ? `${tier.key} is the only tier in view at ${pct(tier.nrr)} NRR`
+      ? `The only tier in view is ${tier.key}, at ${pct(tier.nrr)} NRR`
       : `${tier.key} holds the lowest NRR at ${pct(tier.nrr)}`;
 
   let bandSentence: string;
@@ -84,23 +84,24 @@ export function buildRead(
     );
     bandSentence =
       bandTop.keys.length === 1
-        ? `The biggest driver is integration depth: the ${bandTop.keys[0]} band churns at ${pct(bandTop.rate)} across ${accounts} accounts.`
-        : `The biggest driver is integration depth: the ${listWords(bandTop.keys)} bands share the worst rate at ${pct(bandTop.rate)} across ${accounts} accounts.`;
+        ? `Integration depth is the biggest driver. The ${bandTop.keys[0]} band churns at ${pct(bandTop.rate)} across ${accounts} accounts.`
+        : `Integration depth is the biggest driver. The ${listWords(bandTop.keys)} bands share the worst rate at ${pct(bandTop.rate)} across ${accounts} accounts.`;
   }
 
-  const cohortClause =
+  const cohortSentence =
     cohortTop.keys.length === 0
-      ? `no cohort in view has churned inside ${COHORT_WINDOW_DAYS} days`
+      ? `No cohort in view has churned inside ${COHORT_WINDOW_DAYS} days.`
       : cohortTop.keys.length === 1
-        ? `the ${cohortTop.keys[0]} cohort churns worst at ${pct(cohortTop.rate)}`
-        : `the ${listWords(cohortTop.keys)} cohorts share the worst rate at ${pct(cohortTop.rate)}`;
+        ? `The ${cohortTop.keys[0]} cohort churns worst at ${pct(cohortTop.rate)}.`
+        : `The ${listWords(cohortTop.keys)} cohorts share the worst rate at ${pct(cohortTop.rate)}.`;
 
   return {
     sampleTooSmall: false,
     sentences: [
-      `This view covers ${summary.count} accounts and ${money(summary.startMrr)} of starting MRR at ${pct(summary.nrr)} NRR, with ${pct(summary.logoChurn)} gross logo churn.`,
+      `This view covers ${summary.count} accounts and ${money(summary.startMrr)} of starting MRR. NRR is ${pct(summary.nrr)}, with ${pct(summary.logoChurn)} gross logo churn.`,
       bandSentence,
-      `${tierPhrase}, and ${cohortClause}.`,
+      `${tierPhrase}.`,
+      cohortSentence,
     ],
   };
 }

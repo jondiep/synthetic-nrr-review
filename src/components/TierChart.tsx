@@ -36,8 +36,8 @@ export function TierChart({ accounts, tierFiltered }: Props) {
           <h2 id="tier-heading">Net revenue retention by tier</h2>
           <p className="panel-note">
             {tierFiltered
-              ? 'A tier filter keeps all three tiers in view. The line is their average for the other filters.'
-              : 'One series. The line is the all-account average for the filters in view.'}
+              ? 'A tier filter keeps all three tiers in view. The line is their average across the other filters.'
+              : 'One series. The line is the all-account average for whatever is in view.'}
           </p>
         </div>
       </div>

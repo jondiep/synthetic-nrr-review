@@ -35,8 +35,8 @@ export function CohortChart({ accounts }: Props) {
         <div>
           <h2 id="cohort-heading">Churn by cohort</h2>
           <p className="panel-note">
-            Share of each signup cohort that churned within its first {COHORT_WINDOW_DAYS} days of
-            signup. Cohorts with less than {COHORT_WINDOW_DAYS} days of observation show n/a.
+            Share of each signup cohort that churned inside its first {COHORT_WINDOW_DAYS} days.
+            Cohorts with less than {COHORT_WINDOW_DAYS} days of observation show n/a.
           </p>
         </div>
       </div>

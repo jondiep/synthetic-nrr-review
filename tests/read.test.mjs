@@ -46,7 +46,7 @@ test('the read quotes the computed figures rather than fixed numbers', () => {
   const read = buildRead(summary, bands, tiers, cohorts);
 
   assert.equal(read.sampleTooSmall, false);
-  assert.equal(read.sentences.length, 3);
+  assert.equal(read.sentences.length, 4);
   assert.ok(read.sentences[0].includes(pct(summary.nrr)), read.sentences[0]);
   assert.ok(read.sentences[0].includes(money(summary.startMrr)), read.sentences[0]);
   assert.ok(read.sentences[0].includes(pct(summary.logoChurn)), read.sentences[0]);
@@ -54,7 +54,7 @@ test('the read quotes the computed figures rather than fixed numbers', () => {
   assert.ok(read.sentences[1].includes('0-2'), read.sentences[1]);
   assert.ok(read.sentences[2].includes('Growth'), read.sentences[2]);
   assert.ok(read.sentences[2].includes(pct(93.6)), read.sentences[2]);
-  assert.ok(read.sentences[2].includes(pct(22.5)), read.sentences[2]);
+  assert.ok(read.sentences[3].includes(pct(22.5)), read.sentences[3]);
 });
 
 test('a view below the readable sample says so and makes no claim', () => {
@@ -70,7 +70,7 @@ test('a view below the readable sample says so and makes no claim', () => {
 test('a single tier in view is described as the only tier, not the lowest', () => {
   const read = buildRead(summary, bands, [tiers[1]], cohorts);
 
-  assert.match(read.sentences[2], /Growth is the only tier in view at 93\.6% NRR/);
+  assert.match(read.sentences[2], /The only tier in view is Growth, at 93\.6% NRR/);
 });
 
 test('an all-zero field is reported as no churn, not as a worst segment', () => {
@@ -79,7 +79,7 @@ test('an all-zero field is reported as no churn, not as a worst segment', () => 
   const read = buildRead(summary, emptyBands, tiers, emptyCohorts);
 
   assert.match(read.sentences[1], /No account in this view has churned/);
-  assert.match(read.sentences[2], /no cohort in view has churned inside 365 days/);
+  assert.match(read.sentences[3], /No cohort in view has churned inside 365 days/);
   assert.doesNotMatch(read.sentences.join(' '), /worst at 0\.0%/);
 });
 
@@ -89,8 +89,8 @@ test('tied churn rates name every segment that shares the top rate', () => {
   );
   const read = buildRead(summary, bands, tiers, tiedCohorts);
 
-  assert.match(read.sentences[2], /2025-Q1 and 2025-Q2 cohorts share the worst rate at 22\.5%/);
-  assert.ok(!read.sentences[2].includes('2025-Q3 cohort'), read.sentences[2]);
+  assert.match(read.sentences[3], /2025-Q1 and 2025-Q2 cohorts share the worst rate at 22\.5%/);
+  assert.ok(!read.sentences[3].includes('2025-Q3 cohort'), read.sentences[3]);
 });
 
 test('tied band rates name both bands', () => {

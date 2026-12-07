@@ -36,7 +36,10 @@ export function BandChart({ accounts }: Props) {
             </div>
           );
         })}
-        <p className="band-note">Bar length is the churn rate. Labels are churned accounts over accounts in the band.</p>
+        <p className="band-note">
+          Bar length is the churn rate. The label beside each bar counts churned accounts out of
+          accounts in that band.
+        </p>
       </div>
     </section>
   );

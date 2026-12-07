@@ -58,15 +58,15 @@ function averagePricePerSeat(tier) {
 test('the cohort window is 365 days and one constant drives the calculation and the caption', () => {
   assert.equal(windowDays, 365, 'COHORT_WINDOW_DAYS should be 365');
 
-  const caption = `Share of each signup cohort that churned within its first ${windowDays} days of signup. Cohorts with less than ${windowDays} days of observation show n/a.`;
+  const caption = `Share of each signup cohort that churned inside its first ${windowDays} days. Cohorts with less than ${windowDays} days of observation show n/a.`;
   assert.equal(
     caption,
-    'Share of each signup cohort that churned within its first 365 days of signup. Cohorts with less than 365 days of observation show n/a.',
+    'Share of each signup cohort that churned inside its first 365 days. Cohorts with less than 365 days of observation show n/a.',
   );
 
   assert.match(metricsSource, />= COHORT_WINDOW_DAYS/);
   assert.match(metricsSource, /<= COHORT_WINDOW_DAYS/);
-  assert.match(cohortChartSource, /within its first \{COHORT_WINDOW_DAYS\} days/);
+  assert.match(cohortChartSource, /inside its first \{COHORT_WINDOW_DAYS\} days/);
   assert.match(cohortChartSource, /less than \{COHORT_WINDOW_DAYS\} days/);
   assert.doesNotMatch(cohortChartSource, /first \d+ days/);
 });
