@@ -4,8 +4,8 @@ Project-specific rules only. General conventions do not belong here.
 
 ## Look
 
-- Palette, as defined in `src/styles.css`: navy `#0B1A2A`, brass `#E8B04A`, muted `#6B7C8E`, paper `#F7F8FA`, and white `#FFFFFF` for text on navy, card surfaces and the print background. One derived tone sits alongside them: brass-strong `#D79A2F`, used only on hover for `.chart-bar`, `.band-fill` and `.tier-bar`. Hairlines and borders are navy at 14% and 7% (`--line`, `--line-soft`), and the print badges outline navy at 45%. No colours or tokens beyond these.
-- One sans family at weights 400 and 600. Max content width 1100px. No gradients, no stock art.
+- Palette, as defined in `src/styles.css`: ink `#23251F` for text, dark `#292B25` for the identity strip, header and footer, paper `#F7F5EF`, warm white `#FDFCF8` for card surfaces, muted `#55584F`, olive `#DCE9A2` for the KPI band and links on dark, and slate `#3B4F63` for charts, highlights and accents. Supporting tones: rust `#914542` for the at-risk badge, slate-strong `#2F4152` for hover on `.chart-bar`, `.band-fill` and `.tier-bar`, and ink focus `#174A7E`. Hairlines are `#D2D0C6` and ink at 9% (`--line`, `--line-soft`). Print keeps white backgrounds and ink outlines.
+- Arial and Helvetica for body text, Georgia for headings and KPI values. Max content width 1100px. No gradients, no stock art.
 - No em dashes. Never use "passionate", "results-driven", "leveraged" or "seamless".
 
 ## Copy that must not change
